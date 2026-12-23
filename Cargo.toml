@@ -1,0 +1,17 @@
+[package]
+name = "trn-rs"
+version = "0.1.0"
+edition = "2021"
+description = "TRN (Topological Resonance Networks) auditadas y corregidas vs Transformer entrenado — Rust puro, sin dependencias"
+license = "MIT"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+debug = false
+codegen-units = 1
+lto = "thin"
+
+[profile.test]
+opt-level = 2

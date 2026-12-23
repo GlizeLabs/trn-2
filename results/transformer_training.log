@@ -1,0 +1,562 @@
+    Finished `release` profile [optimized] target(s) in 0.00s
+     Running `target/release/bench`
+66 puntos, 4572 trabajos, 16 hilos
+[1/4572 0s] xor(4 patrones) N=4 seed=2 Transformer d=32 lr=0.003 wd=0.01 val=1.000 test=1.000 (0.2s)
+[2/4572 0s] xor(4 patrones) N=4 seed=3 Transformer d=32 lr=0.003 wd=0.01 val=1.000 test=1.000 (0.2s)
+[3/4572 0s] xor(4 patrones) N=4 seed=1 Transformer d=32 lr=0.003 wd=0.01 val=1.000 test=1.000 (0.2s)
+[4/4572 1s] xor(4 patrones) N=4 seed=2 Transformer d=64 lr=0.001 wd=0.1 val=1.000 test=1.000 (1.2s)
+[5/4572 1s] xor(4 patrones) N=4 seed=3 Transformer d=64 lr=0.001 wd=0.01 val=1.000 test=1.000 (1.5s)
+[6/4572 2s] xor(4 patrones) N=4 seed=1 Transformer d=64 lr=0.001 wd=0.01 val=1.000 test=1.000 (1.5s)
+[7/4572 2s] xor(4 patrones) N=4 seed=2 Transformer d=64 lr=0.003 wd=0.01 val=1.000 test=1.000 (1.6s)
+[8/4572 2s] xor(4 patrones) N=4 seed=3 Transformer d=64 lr=0.001 wd=0.1 val=1.000 test=1.000 (1.6s)
+[9/4572 2s] xor(4 patrones) N=4 seed=2 Transformer d=64 lr=0.001 wd=0.01 val=1.000 test=1.000 (1.7s)
+[10/4572 2s] xor(4 patrones) N=4 seed=3 Transformer d=64 lr=0.003 wd=0.01 val=1.000 test=1.000 (1.7s)
+[11/4572 2s] xor(4 patrones) N=4 seed=1 Transformer d=64 lr=0.003 wd=0.01 val=1.000 test=1.000 (1.7s)
+[12/4572 2s] xor(4 patrones) N=4 seed=1 Transformer d=64 lr=0.001 wd=0.1 val=1.000 test=1.000 (1.7s)
+[13/4572 4s] copy(L=8,V=10) N=32 seed=2 Transformer d=32 lr=0.003 wd=0.01 val=1.000 test=1.000 (3.1s)
+[14/4572 4s] copy(L=8,V=10) N=32 seed=1 Transformer d=32 lr=0.003 wd=0.01 val=1.000 test=1.000 (3.4s)
+[15/4572 5s] copy(L=8,V=10) N=128 seed=1 Transformer d=32 lr=0.003 wd=0.01 val=1.000 test=1.000 (3.3s)
+[16/4572 6s] copy(L=8,V=10) N=32 seed=3 Transformer d=32 lr=0.003 wd=0.01 val=1.000 test=1.000 (4.3s)
+[17/4572 9s] copy(L=8,V=10) N=128 seed=2 Transformer d=32 lr=0.003 wd=0.01 val=1.000 test=1.000 (3.4s)
+[18/4572 16s] copy(L=8,V=10) N=32 seed=1 Transformer d=64 lr=0.001 wd=0.01 val=1.000 test=1.000 (14.0s)
+[19/4572 17s] copy(L=8,V=10) N=32 seed=1 Transformer d=64 lr=0.001 wd=0.1 val=1.000 test=1.000 (15.1s)
+[20/4572 18s] copy(L=8,V=10) N=32 seed=2 Transformer d=64 lr=0.001 wd=0.1 val=1.000 test=1.000 (13.9s)
+[21/4572 18s] copy(L=8,V=10) N=32 seed=2 Transformer d=64 lr=0.001 wd=0.01 val=1.000 test=1.000 (14.8s)
+[22/4572 18s] copy(L=8,V=10) N=32 seed=2 Transformer d=64 lr=0.003 wd=0.01 val=1.000 test=1.000 (15.8s)
+[23/4572 19s] copy(L=8,V=10) N=128 seed=1 Transformer d=64 lr=0.001 wd=0.01 val=1.000 test=1.000 (14.6s)
+[24/4572 19s] copy(L=8,V=10) N=32 seed=1 Transformer d=64 lr=0.003 wd=0.01 val=1.000 test=1.000 (15.4s)
+[25/4572 19s] copy(L=8,V=10) N=32 seed=3 Transformer d=64 lr=0.003 wd=0.01 val=1.000 test=1.000 (15.6s)
+[26/4572 19s] copy(L=8,V=10) N=32 seed=3 Transformer d=64 lr=0.001 wd=0.01 val=1.000 test=1.000 (15.1s)
+[27/4572 19s] copy(L=8,V=10) N=128 seed=1 Transformer d=64 lr=0.001 wd=0.1 val=1.000 test=1.000 (14.7s)
+[28/4572 20s] copy(L=8,V=10) N=32 seed=3 Transformer d=64 lr=0.001 wd=0.1 val=1.000 test=1.000 (16.1s)
+[29/4572 20s] copy(L=8,V=10) N=128 seed=2 Transformer d=64 lr=0.001 wd=0.01 val=1.000 test=1.000 (14.6s)
+[30/4572 21s] copy(L=8,V=10) N=128 seed=1 Transformer d=64 lr=0.003 wd=0.01 val=1.000 test=1.000 (16.7s)
+[31/4572 21s] copy(L=8,V=10) N=128 seed=3 Transformer d=32 lr=0.003 wd=0.01 val=1.000 test=1.000 (3.3s)
+[32/4572 22s] copy(L=8,V=10) N=128 seed=2 Transformer d=64 lr=0.003 wd=0.01 val=1.000 test=1.000 (16.5s)
+[33/4572 22s] copy(L=8,V=10) N=512 seed=1 Transformer d=32 lr=0.003 wd=0.01 val=1.000 test=1.000 (3.6s)
+[34/4572 23s] copy(L=8,V=10) N=512 seed=2 Transformer d=32 lr=0.003 wd=0.01 val=1.000 test=1.000 (4.2s)
+[35/4572 24s] copy(L=8,V=10) N=512 seed=3 Transformer d=32 lr=0.003 wd=0.01 val=1.000 test=1.000 (3.3s)
+[36/4572 25s] copy(L=8,V=10) N=128 seed=2 Transformer d=64 lr=0.001 wd=0.1 val=1.000 test=1.000 (17.0s)
+[37/4572 27s] copy(L=8,V=10) N=128 seed=3 Transformer d=64 lr=0.001 wd=0.01 val=1.000 test=1.000 (15.3s)
+[38/4572 28s] copy(L=8,V=10) N=2048 seed=1 Transformer d=32 lr=0.003 wd=0.01 val=1.000 test=1.000 (3.5s)
+[39/4572 33s] copy(L=8,V=10) N=128 seed=3 Transformer d=64 lr=0.003 wd=0.01 val=1.000 test=1.000 (15.4s)
+[40/4572 36s] copy(L=8,V=10) N=512 seed=1 Transformer d=64 lr=0.001 wd=0.01 val=1.000 test=1.000 (16.1s)
+[41/4572 36s] copy(L=8,V=10) N=512 seed=2 Transformer d=64 lr=0.003 wd=0.01 val=1.000 test=1.000 (14.4s)
+[42/4572 36s] copy(L=8,V=10) N=512 seed=1 Transformer d=64 lr=0.001 wd=0.1 val=1.000 test=1.000 (15.1s)
+[43/4572 36s] copy(L=8,V=10) N=128 seed=3 Transformer d=64 lr=0.001 wd=0.1 val=1.000 test=1.000 (16.5s)
+[44/4572 36s] copy(L=8,V=10) N=512 seed=2 Transformer d=64 lr=0.001 wd=0.01 val=1.000 test=1.000 (15.1s)
+[45/4572 37s] copy(L=8,V=10) N=2048 seed=2 Transformer d=32 lr=0.003 wd=0.01 val=1.000 test=1.000 (3.7s)
+[46/4572 38s] copy(L=8,V=10) N=512 seed=1 Transformer d=64 lr=0.003 wd=0.01 val=1.000 test=1.000 (16.8s)
+[47/4572 39s] copy(L=8,V=10) N=512 seed=2 Transformer d=64 lr=0.001 wd=0.1 val=1.000 test=1.000 (16.8s)
+[48/4572 39s] copy(L=8,V=10) N=512 seed=3 Transformer d=64 lr=0.001 wd=0.01 val=1.000 test=1.000 (16.6s)
+[49/4572 39s] copy(L=8,V=10) N=512 seed=3 Transformer d=64 lr=0.003 wd=0.01 val=1.000 test=1.000 (16.2s)
+[50/4572 40s] copy(L=8,V=10) N=512 seed=3 Transformer d=64 lr=0.001 wd=0.1 val=1.000 test=1.000 (15.4s)
+[51/4572 40s] copy(L=8,V=10) N=2048 seed=1 Transformer d=64 lr=0.001 wd=0.01 val=1.000 test=1.000 (15.9s)
+[52/4572 41s] copy(L=8,V=10) N=2048 seed=3 Transformer d=32 lr=0.003 wd=0.01 val=1.000 test=1.000 (4.5s)
+[53/4572 42s] copy(L=8,V=10) N=2048 seed=1 Transformer d=64 lr=0.001 wd=0.1 val=1.000 test=1.000 (15.4s)
+[54/4572 44s] copy(L=8,V=10) N=2048 seed=1 Transformer d=64 lr=0.003 wd=0.01 val=1.000 test=1.000 (18.0s)
+[55/4572 46s] copy(L=8,V=10) N=2048 seed=2 Transformer d=64 lr=0.001 wd=0.01 val=1.000 test=1.000 (17.1s)
+[56/4572 47s] copy(L=8,V=10) N=2048 seed=2 Transformer d=64 lr=0.003 wd=0.01 val=1.000 test=1.000 (16.6s)
+[57/4572 53s] copy(L=8,V=10) N=2048 seed=3 Transformer d=64 lr=0.001 wd=0.1 val=1.000 test=1.000 (14.1s)
+[58/4572 53s] copy(L=8,V=10) N=2048 seed=3 Transformer d=64 lr=0.001 wd=0.01 val=1.000 test=1.000 (15.9s)
+[59/4572 54s] copy(L=8,V=10) N=2048 seed=2 Transformer d=64 lr=0.001 wd=0.1 val=1.000 test=1.000 (16.3s)
+[60/4572 57s] copy(L=8,V=10) N=2048 seed=3 Transformer d=64 lr=0.003 wd=0.01 val=1.000 test=1.000 (18.2s)
+[61/4572 69s] reverse(L=8,V=10) N=128 seed=1 Transformer d=64 lr=0.001 wd=0.01 val=1.000 test=0.999 (14.6s)
+[62/4572 70s] reverse(L=8,V=10) N=128 seed=1 Transformer d=64 lr=0.003 wd=0.01 val=1.000 test=1.000 (14.7s)
+[63/4572 71s] reverse(L=8,V=10) N=128 seed=1 Transformer d=32 lr=0.003 wd=0.01 val=1.000 test=1.000 (17.3s)
+[64/4572 72s] reverse(L=8,V=10) N=128 seed=1 Transformer d=64 lr=0.001 wd=0.1 val=1.000 test=0.999 (13.9s)
+[65/4572 84s] reverse(L=8,V=10) N=128 seed=2 Transformer d=64 lr=0.001 wd=0.01 val=1.000 test=1.000 (12.9s)
+[66/4572 84s] reverse(L=8,V=10) N=128 seed=2 Transformer d=32 lr=0.003 wd=0.01 val=1.000 test=1.000 (12.7s)
+[67/4572 85s] reverse(L=8,V=10) N=128 seed=2 Transformer d=64 lr=0.003 wd=0.01 val=1.000 test=1.000 (13.8s)
+[68/4572 88s] reverse(L=8,V=10) N=128 seed=2 Transformer d=64 lr=0.001 wd=0.1 val=1.000 test=1.000 (13.4s)
+[69/4572 104s] reverse(L=8,V=10) N=128 seed=3 Transformer d=64 lr=0.003 wd=0.01 val=1.000 test=1.000 (17.7s)
+[70/4572 119s] reverse(L=8,V=10) N=128 seed=3 Transformer d=64 lr=0.001 wd=0.01 val=1.000 test=1.000 (32.7s)
+[71/4572 120s] reverse(L=8,V=10) N=128 seed=3 Transformer d=32 lr=0.003 wd=0.01 val=1.000 test=1.000 (34.2s)
+[72/4572 121s] reverse(L=8,V=10) N=512 seed=1 Transformer d=64 lr=0.001 wd=0.01 val=1.000 test=1.000 (14.9s)
+[73/4572 121s] reverse(L=8,V=10) N=128 seed=3 Transformer d=64 lr=0.001 wd=0.1 val=1.000 test=1.000 (31.1s)
+[74/4572 127s] reverse(L=8,V=10) N=512 seed=1 Transformer d=32 lr=0.003 wd=0.01 val=1.000 test=1.000 (6.7s)
+[75/4572 136s] reverse(L=8,V=10) N=512 seed=1 Transformer d=64 lr=0.003 wd=0.01 val=1.000 test=1.000 (15.0s)
+[76/4572 136s] reverse(L=8,V=10) N=32 seed=3 Transformer d=32 lr=0.003 wd=0.01 val=0.694 test=0.697 (89.8s)
+[77/4572 138s] reverse(L=8,V=10) N=512 seed=1 Transformer d=64 lr=0.001 wd=0.1 val=1.000 test=1.000 (15.5s)
+[78/4572 139s] reverse(L=8,V=10) N=512 seed=2 Transformer d=64 lr=0.001 wd=0.01 val=1.000 test=1.000 (16.1s)
+[79/4572 143s] reverse(L=8,V=10) N=512 seed=2 Transformer d=32 lr=0.003 wd=0.01 val=1.000 test=1.000 (7.3s)
+[80/4572 144s] reverse(L=8,V=10) N=512 seed=2 Transformer d=64 lr=0.003 wd=0.01 val=1.000 test=1.000 (15.4s)
+[81/4572 151s] reverse(L=8,V=10) N=512 seed=3 Transformer d=32 lr=0.003 wd=0.01 val=1.000 test=1.000 (7.5s)
+[82/4572 152s] reverse(L=8,V=10) N=512 seed=3 Transformer d=64 lr=0.001 wd=0.01 val=1.000 test=1.000 (12.4s)
+[83/4572 155s] reverse(L=8,V=10) N=512 seed=2 Transformer d=64 lr=0.001 wd=0.1 val=1.000 test=1.000 (16.6s)
+[84/4572 156s] reverse(L=8,V=10) N=512 seed=3 Transformer d=64 lr=0.003 wd=0.01 val=1.000 test=1.000 (14.5s)
+[85/4572 162s] reverse(L=8,V=10) N=512 seed=3 Transformer d=64 lr=0.001 wd=0.1 val=1.000 test=1.000 (14.7s)
+[86/4572 162s] reverse(L=8,V=10) N=2048 seed=1 Transformer d=32 lr=0.003 wd=0.01 val=1.000 test=1.000 (6.9s)
+[87/4572 166s] reverse(L=8,V=10) N=2048 seed=1 Transformer d=64 lr=0.001 wd=0.01 val=1.000 test=1.000 (12.4s)
+[88/4572 169s] reverse(L=8,V=10) N=2048 seed=1 Transformer d=64 lr=0.003 wd=0.01 val=1.000 test=1.000 (15.6s)
+[89/4572 171s] reverse(L=8,V=10) N=2048 seed=1 Transformer d=64 lr=0.001 wd=0.1 val=1.000 test=1.000 (13.6s)
+[90/4572 171s] reverse(L=8,V=10) N=32 seed=1 Transformer d=32 lr=0.003 wd=0.01 val=0.710 test=0.703 (131.6s)
+[91/4572 174s] reverse(L=8,V=10) N=2048 seed=2 Transformer d=32 lr=0.003 wd=0.01 val=1.000 test=1.000 (7.7s)
+[92/4572 178s] reverse(L=8,V=10) N=32 seed=2 Transformer d=32 lr=0.003 wd=0.01 val=0.704 test=0.685 (137.3s)
+[93/4572 179s] reverse(L=8,V=10) N=2048 seed=2 Transformer d=64 lr=0.003 wd=0.01 val=1.000 test=1.000 (15.1s)
+[94/4572 180s] reverse(L=8,V=10) N=2048 seed=2 Transformer d=64 lr=0.001 wd=0.01 val=1.000 test=1.000 (15.7s)
+[95/4572 181s] reverse(L=8,V=10) N=2048 seed=3 Transformer d=32 lr=0.003 wd=0.01 val=1.000 test=1.000 (7.2s)
+[96/4572 187s] reverse(L=8,V=10) N=2048 seed=2 Transformer d=64 lr=0.001 wd=0.1 val=1.000 test=1.000 (16.6s)
+[97/4572 188s] reverse(L=8,V=10) N=2048 seed=3 Transformer d=64 lr=0.001 wd=0.01 val=1.000 test=1.000 (15.1s)
+[98/4572 191s] reverse(L=8,V=10) N=2048 seed=3 Transformer d=64 lr=0.003 wd=0.01 val=1.000 test=1.000 (18.0s)
+[99/4572 196s] reverse(L=8,V=10) N=2048 seed=3 Transformer d=64 lr=0.001 wd=0.1 val=1.000 test=1.000 (16.0s)
+[100/4572 225s] sort(L=8,V=10) N=32 seed=1 Transformer d=32 lr=0.003 wd=0.01 val=0.431 test=0.436 (43.6s)
+[101/4572 243s] sort(L=8,V=10) N=32 seed=2 Transformer d=32 lr=0.003 wd=0.01 val=0.427 test=0.422 (46.9s)
+[102/4572 385s] reverse(L=8,V=10) N=32 seed=1 Transformer d=64 lr=0.003 wd=0.01 val=0.997 test=0.994 (345.2s)
+[103/4572 389s] reverse(L=8,V=10) N=32 seed=2 Transformer d=64 lr=0.001 wd=0.01 val=0.986 test=0.988 (347.3s)
+[104/4572 397s] reverse(L=8,V=10) N=32 seed=1 Transformer d=64 lr=0.001 wd=0.1 val=0.995 test=0.996 (355.4s)
+[105/4572 402s] reverse(L=8,V=10) N=32 seed=3 Transformer d=64 lr=0.003 wd=0.01 val=0.989 test=0.992 (356.5s)
+[106/4572 403s] sort(L=8,V=10) N=32 seed=1 Transformer d=64 lr=0.001 wd=0.01 val=0.492 test=0.483 (220.9s)
+[107/4572 407s] reverse(L=8,V=10) N=32 seed=1 Transformer d=64 lr=0.001 wd=0.01 val=0.992 test=0.993 (367.9s)
+[108/4572 418s] reverse(L=8,V=10) N=32 seed=3 Transformer d=64 lr=0.001 wd=0.01 val=0.988 test=0.990 (374.2s)
+[109/4572 419s] sort(L=8,V=10) N=32 seed=1 Transformer d=64 lr=0.001 wd=0.1 val=0.494 test=0.481 (229.9s)
+[110/4572 422s] sort(L=8,V=10) N=32 seed=3 Transformer d=64 lr=0.001 wd=0.01 val=0.481 test=0.480 (176.9s)
+[111/4572 429s] sort(L=8,V=10) N=32 seed=1 Transformer d=64 lr=0.003 wd=0.01 val=0.495 test=0.486 (247.7s)
+[112/4572 433s] reverse(L=8,V=10) N=32 seed=3 Transformer d=64 lr=0.001 wd=0.1 val=0.994 test=0.995 (383.7s)
+[113/4572 433s] sort(L=8,V=10) N=32 seed=3 Transformer d=32 lr=0.003 wd=0.01 val=0.439 test=0.435 (43.9s)
+[114/4572 440s] sort(L=8,V=10) N=32 seed=2 Transformer d=64 lr=0.001 wd=0.01 val=0.515 test=0.498 (250.4s)
+[115/4572 440s] sort(L=8,V=10) N=128 seed=1 Transformer d=32 lr=0.003 wd=0.01 val=0.636 test=0.627 (33.5s)
+[116/4572 458s] reverse(L=8,V=10) N=32 seed=2 Transformer d=64 lr=0.003 wd=0.01 val=0.988 test=0.989 (415.9s)
+[117/4572 462s] reverse(L=8,V=10) N=32 seed=2 Transformer d=64 lr=0.001 wd=0.1 val=0.993 test=0.993 (418.7s)
+[118/4572 466s] sort(L=8,V=10) N=32 seed=2 Transformer d=64 lr=0.003 wd=0.01 val=0.531 test=0.502 (272.9s)
+[119/4572 469s] sort(L=8,V=10) N=128 seed=2 Transformer d=32 lr=0.003 wd=0.01 val=0.626 test=0.652 (39.7s)
+[120/4572 484s] sort(L=8,V=10) N=32 seed=2 Transformer d=64 lr=0.001 wd=0.1 val=0.517 test=0.499 (256.8s)
+[121/4572 488s] sort(L=8,V=10) N=128 seed=3 Transformer d=32 lr=0.003 wd=0.01 val=0.646 test=0.633 (47.3s)
+[122/4572 535s] sort(L=8,V=10) N=512 seed=1 Transformer d=32 lr=0.003 wd=0.01 val=0.988 test=0.983 (65.7s)
+[123/4572 558s] sort(L=8,V=10) N=32 seed=3 Transformer d=64 lr=0.003 wd=0.01 val=0.479 test=0.475 (171.4s)
+[124/4572 575s] sort(L=8,V=10) N=32 seed=3 Transformer d=64 lr=0.001 wd=0.1 val=0.482 test=0.480 (176.2s)
+[125/4572 580s] sort(L=8,V=10) N=128 seed=1 Transformer d=64 lr=0.003 wd=0.01 val=0.659 test=0.661 (174.5s)
+[126/4572 594s] sort(L=8,V=10) N=128 seed=1 Transformer d=64 lr=0.001 wd=0.01 val=0.662 test=0.653 (190.3s)
+[127/4572 601s] sort(L=8,V=10) N=128 seed=3 Transformer d=64 lr=0.001 wd=0.01 val=0.672 test=0.662 (165.9s)
+[128/4572 606s] sort(L=8,V=10) N=128 seed=1 Transformer d=64 lr=0.001 wd=0.1 val=0.664 test=0.656 (185.8s)
+[129/4572 612s] sort(L=8,V=10) N=128 seed=3 Transformer d=64 lr=0.003 wd=0.01 val=0.663 test=0.667 (169.6s)
+[130/4572 661s] sort(L=8,V=10) N=512 seed=2 Transformer d=32 lr=0.003 wd=0.01 val=0.994 test=0.996 (103.0s)
+[131/4572 713s] sort(L=8,V=10) N=512 seed=3 Transformer d=32 lr=0.003 wd=0.01 val=0.996 test=0.996 (111.5s)
+[132/4572 794s] sort(L=8,V=10) N=2048 seed=1 Transformer d=32 lr=0.003 wd=0.01 val=0.999 test=0.999 (81.3s)
+[133/4572 796s] sort(L=8,V=10) N=512 seed=1 Transformer d=64 lr=0.001 wd=0.01 val=0.981 test=0.969 (332.0s)
+[134/4572 874s] sort(L=8,V=10) N=512 seed=1 Transformer d=64 lr=0.003 wd=0.01 val=0.999 test=0.997 (406.5s)
+[135/4572 881s] sort(L=8,V=10) N=512 seed=2 Transformer d=64 lr=0.001 wd=0.01 val=0.986 test=0.983 (390.9s)
+[136/4572 911s] sort(L=8,V=10) N=2048 seed=2 Transformer d=32 lr=0.003 wd=0.01 val=1.000 test=0.999 (29.8s)
+[137/4572 911s] sort(L=8,V=10) N=128 seed=2 Transformer d=64 lr=0.003 wd=0.01 val=0.654 test=0.661 (487.2s)
+[138/4572 920s] sort(L=8,V=10) N=2048 seed=1 Transformer d=64 lr=0.003 wd=0.01 val=0.999 test=0.998 (256.2s)
+[139/4572 968s] sort(L=8,V=10) N=512 seed=3 Transformer d=64 lr=0.001 wd=0.01 val=0.974 test=0.977 (385.9s)
+[140/4572 973s] sort(L=8,V=10) N=2048 seed=1 Transformer d=64 lr=0.001 wd=0.01 val=0.999 test=0.999 (359.1s)
+[141/4572 1000s] sort(L=8,V=10) N=128 seed=2 Transformer d=64 lr=0.001 wd=0.01 val=0.646 test=0.662 (578.0s)
+[142/4572 1022s] sort(L=8,V=10) N=512 seed=3 Transformer d=64 lr=0.001 wd=0.1 val=0.983 test=0.986 (414.1s)
+[143/4572 1023s] sort(L=8,V=10) N=512 seed=3 Transformer d=64 lr=0.003 wd=0.01 val=0.994 test=0.996 (427.4s)
+[144/4572 1025s] sort(L=8,V=10) N=2048 seed=2 Transformer d=64 lr=0.001 wd=0.01 val=1.000 test=0.999 (227.2s)
+[145/4572 1031s] sort(L=8,V=10) N=128 seed=2 Transformer d=64 lr=0.001 wd=0.1 val=0.664 test=0.683 (596.8s)
+[146/4572 1038s] sort(L=8,V=10) N=2048 seed=3 Transformer d=32 lr=0.003 wd=0.01 val=1.000 test=1.000 (70.0s)
+[147/4572 1040s] sort(L=8,V=10) N=2048 seed=2 Transformer d=64 lr=0.001 wd=0.1 val=1.000 test=0.999 (127.2s)
+[148/4572 1042s] sort(L=8,V=10) N=512 seed=2 Transformer d=64 lr=0.003 wd=0.01 val=0.995 test=0.997 (505.6s)
+[149/4572 1046s] sort(L=8,V=10) N=128 seed=3 Transformer d=64 lr=0.001 wd=0.1 val=0.683 test=0.673 (586.9s)
+[150/4572 1057s] sort(L=8,V=10) N=512 seed=1 Transformer d=64 lr=0.001 wd=0.1 val=0.979 test=0.974 (571.0s)
+[151/4572 1078s] sort(L=8,V=10) N=512 seed=2 Transformer d=64 lr=0.001 wd=0.1 val=0.988 test=0.989 (500.9s)
+[152/4572 1080s] sentimiento(negación+pero) N=32 seed=2 Transformer d=32 lr=0.003 wd=0.01 val=0.500 test=0.501 (39.9s)
+[153/4572 1082s] sentimiento(negación+pero) N=32 seed=1 Transformer d=32 lr=0.003 wd=0.01 val=0.535 test=0.513 (58.0s)
+[154/4572 1117s] sentimiento(negación+pero) N=32 seed=3 Transformer d=32 lr=0.003 wd=0.01 val=0.495 test=0.530 (38.7s)
+[155/4572 1126s] sort(L=8,V=10) N=2048 seed=2 Transformer d=64 lr=0.003 wd=0.01 val=1.000 test=0.998 (248.9s)
+[156/4572 1140s] sort(L=8,V=10) N=2048 seed=3 Transformer d=64 lr=0.003 wd=0.01 val=1.000 test=0.998 (218.6s)
+[157/4572 1173s] sort(L=8,V=10) N=2048 seed=3 Transformer d=64 lr=0.001 wd=0.01 val=1.000 test=1.000 (260.1s)
+[158/4572 1179s] sentimiento(negación+pero) N=32 seed=2 Transformer d=64 lr=0.001 wd=0.01 val=0.515 test=0.484 (145.6s)
+[159/4572 1187s] sentimiento(negación+pero) N=32 seed=1 Transformer d=64 lr=0.001 wd=0.01 val=0.555 test=0.515 (184.7s)
+[160/4572 1190s] sentimiento(negación+pero) N=128 seed=1 Transformer d=32 lr=0.003 wd=0.01 val=0.570 test=0.525 (64.3s)
+[161/4572 1197s] sort(L=8,V=10) N=2048 seed=1 Transformer d=64 lr=0.001 wd=0.1 val=0.999 test=1.000 (400.1s)
+[162/4572 1198s] sentimiento(negación+pero) N=32 seed=2 Transformer d=64 lr=0.003 wd=0.01 val=0.520 test=0.483 (156.8s)
+[163/4572 1209s] sentimiento(negación+pero) N=32 seed=1 Transformer d=64 lr=0.001 wd=0.1 val=0.555 test=0.516 (181.6s)
+[164/4572 1211s] sentimiento(negación+pero) N=32 seed=3 Transformer d=64 lr=0.001 wd=0.01 val=0.525 test=0.518 (162.6s)
+[165/4572 1212s] sentimiento(negación+pero) N=32 seed=3 Transformer d=64 lr=0.003 wd=0.01 val=0.540 test=0.528 (153.4s)
+[166/4572 1219s] sort(L=8,V=10) N=2048 seed=3 Transformer d=64 lr=0.001 wd=0.1 val=1.000 test=1.000 (244.1s)
+[167/4572 1227s] sentimiento(negación+pero) N=32 seed=2 Transformer d=64 lr=0.001 wd=0.1 val=0.520 test=0.493 (182.1s)
+[168/4572 1244s] sentimiento(negación+pero) N=32 seed=3 Transformer d=64 lr=0.001 wd=0.1 val=0.525 test=0.520 (162.8s)
+[169/4572 1260s] sentimiento(negación+pero) N=128 seed=2 Transformer d=32 lr=0.003 wd=0.01 val=0.580 test=0.555 (72.7s)
+[170/4572 1264s] sentimiento(negación+pero) N=32 seed=1 Transformer d=64 lr=0.003 wd=0.01 val=0.575 test=0.520 (240.2s)
+[171/4572 1280s] sentimiento(negación+pero) N=128 seed=3 Transformer d=32 lr=0.003 wd=0.01 val=0.650 test=0.586 (71.1s)
+[172/4572 1295s] sentimiento(negación+pero) N=512 seed=2 Transformer d=64 lr=0.003 wd=0.01 val=1.000 test=0.995 (28.7s)
+[173/4572 1312s] sentimiento(negación+pero) N=512 seed=1 Transformer d=32 lr=0.003 wd=0.01 val=0.990 test=0.966 (84.4s)
+[174/4572 1326s] sentimiento(negación+pero) N=128 seed=1 Transformer d=64 lr=0.001 wd=0.01 val=0.520 test=0.508 (242.0s)
+[175/4572 1372s] sentimiento(negación+pero) N=512 seed=2 Transformer d=32 lr=0.003 wd=0.01 val=0.990 test=0.984 (91.0s)
+[176/4572 1386s] sentimiento(negación+pero) N=128 seed=1 Transformer d=64 lr=0.001 wd=0.1 val=0.520 test=0.515 (244.4s)
+[177/4572 1410s] sentimiento(negación+pero) N=512 seed=1 Transformer d=64 lr=0.003 wd=0.01 val=0.985 test=0.975 (188.8s)
+[178/4572 1410s] sentimiento(negación+pero) N=128 seed=2 Transformer d=64 lr=0.003 wd=0.01 val=0.560 test=0.560 (228.8s)
+[179/4572 1417s] sentimiento(negación+pero) N=512 seed=3 Transformer d=64 lr=0.003 wd=0.01 val=1.000 test=0.997 (88.5s)
+[180/4572 1418s] sentimiento(negación+pero) N=128 seed=1 Transformer d=64 lr=0.003 wd=0.01 val=0.485 test=0.535 (298.7s)
+[181/4572 1433s] sentimiento(negación+pero) N=128 seed=2 Transformer d=64 lr=0.001 wd=0.1 val=0.575 test=0.549 (240.4s)
+[182/4572 1433s] sentimiento(negación+pero) N=512 seed=3 Transformer d=32 lr=0.003 wd=0.01 val=0.975 test=0.968 (59.9s)
+[183/4572 1435s] sentimiento(negación+pero) N=2048 seed=1 Transformer d=32 lr=0.003 wd=0.01 val=1.000 test=1.000 (17.3s)
+[184/4572 1445s] sentimiento(negación+pero) N=2048 seed=1 Transformer d=64 lr=0.003 wd=0.01 val=1.000 test=0.992 (31.9s)
+[185/4572 1450s] sentimiento(negación+pero) N=2048 seed=2 Transformer d=32 lr=0.003 wd=0.01 val=1.000 test=1.000 (15.0s)
+[186/4572 1453s] sentimiento(negación+pero) N=128 seed=3 Transformer d=64 lr=0.003 wd=0.01 val=0.790 test=0.636 (252.2s)
+[187/4572 1457s] sentimiento(negación+pero) N=2048 seed=1 Transformer d=64 lr=0.001 wd=0.01 val=1.000 test=1.000 (44.3s)
+[188/4572 1465s] sentimiento(negación+pero) N=2048 seed=3 Transformer d=32 lr=0.003 wd=0.01 val=1.000 test=0.992 (7.9s)
+[189/4572 1466s] sentimiento(negación+pero) N=2048 seed=2 Transformer d=64 lr=0.003 wd=0.01 val=1.000 test=0.999 (31.3s)
+[190/4572 1466s] sentimiento(negación+pero) N=2048 seed=1 Transformer d=64 lr=0.001 wd=0.1 val=1.000 test=1.000 (46.1s)
+[191/4572 1484s] sentimiento(negación+pero) N=2048 seed=2 Transformer d=64 lr=0.001 wd=0.01 val=1.000 test=0.999 (48.8s)
+[192/4572 1485s] sentimiento(negación+pero) N=128 seed=3 Transformer d=64 lr=0.001 wd=0.1 val=0.745 test=0.629 (271.5s)
+[193/4572 1488s] sentimiento(negación+pero) N=512 seed=1 Transformer d=64 lr=0.001 wd=0.01 val=0.975 test=0.958 (273.3s)
+[194/4572 1489s] sentimiento(negación+pero) N=2048 seed=3 Transformer d=64 lr=0.003 wd=0.01 val=1.000 test=1.000 (33.4s)
+[195/4572 1500s] sentimiento(negación+pero) N=2048 seed=3 Transformer d=64 lr=0.001 wd=0.01 val=1.000 test=1.000 (47.3s)
+[196/4572 1507s] sentimiento(negación+pero) N=2048 seed=2 Transformer d=64 lr=0.001 wd=0.1 val=1.000 test=1.000 (60.9s)
+[197/4572 1517s] sentimiento(negación+pero) N=2048 seed=3 Transformer d=64 lr=0.001 wd=0.1 val=1.000 test=1.000 (49.2s)
+[198/4572 1524s] sentimiento(negación+pero) N=128 seed=3 Transformer d=64 lr=0.001 wd=0.01 val=0.755 test=0.625 (325.3s)
+[199/4572 1557s] sentimiento(negación+pero) N=128 seed=2 Transformer d=64 lr=0.001 wd=0.01 val=0.575 test=0.562 (382.2s)
+[200/4572 1564s] sentimiento(negación+pero) N=512 seed=1 Transformer d=64 lr=0.001 wd=0.1 val=0.945 test=0.947 (316.9s)
+[201/4572 1595s] sentimiento(negación+pero) N=512 seed=2 Transformer d=64 lr=0.001 wd=0.1 val=0.960 test=0.945 (298.2s)
+[202/4572 1670s] sentimiento(negación+pero) N=512 seed=3 Transformer d=64 lr=0.001 wd=0.01 val=0.935 test=0.894 (356.9s)
+[203/4572 1692s] recall(pares=4,K=16,V=16) N=128 seed=1 Transformer d=32 lr=0.003 wd=0.01 val=0.235 test=0.150 (207.8s)
+[204/4572 1694s] sentimiento(negación+pero) N=512 seed=3 Transformer d=64 lr=0.001 wd=0.1 val=0.935 test=0.894 (306.2s)
+[205/4572 1695s] sentimiento(negación+pero) N=512 seed=2 Transformer d=64 lr=0.001 wd=0.01 val=0.970 test=0.956 (433.1s)
+[206/4572 1738s] recall(pares=4,K=16,V=16) N=128 seed=3 Transformer d=32 lr=0.003 wd=0.01 val=0.255 test=0.189 (181.0s)
+[207/4572 1753s] recall(pares=4,K=16,V=16) N=128 seed=2 Transformer d=32 lr=0.003 wd=0.01 val=0.185 test=0.188 (252.7s)
+[208/4572 1882s] recall(pares=4,K=16,V=16) N=512 seed=1 Transformer d=32 lr=0.003 wd=0.01 val=0.305 test=0.259 (189.4s)
+[209/4572 1961s] recall(pares=4,K=16,V=16) N=512 seed=2 Transformer d=32 lr=0.003 wd=0.01 val=0.315 test=0.255 (208.3s)
+[210/4572 2202s] recall(pares=4,K=16,V=16) N=128 seed=2 Transformer d=64 lr=0.001 wd=0.01 val=0.235 test=0.218 (710.8s)
+[211/4572 2208s] recall(pares=4,K=16,V=16) N=128 seed=3 Transformer d=64 lr=0.001 wd=0.01 val=0.225 test=0.179 (689.0s)
+[212/4572 2211s] recall(pares=4,K=16,V=16) N=128 seed=1 Transformer d=64 lr=0.001 wd=0.1 val=0.225 test=0.197 (724.6s)
+[213/4572 2242s] recall(pares=4,K=16,V=16) N=128 seed=3 Transformer d=64 lr=0.003 wd=0.01 val=0.225 test=0.198 (716.1s)
+[214/4572 2265s] recall(pares=4,K=16,V=16) N=128 seed=1 Transformer d=64 lr=0.001 wd=0.01 val=0.230 test=0.199 (795.7s)
+[215/4572 2267s] recall(pares=4,K=16,V=16) N=512 seed=1 Transformer d=64 lr=0.001 wd=0.01 val=0.320 test=0.285 (669.9s)
+[216/4572 2282s] recall(pares=4,K=16,V=16) N=128 seed=3 Transformer d=64 lr=0.001 wd=0.1 val=0.230 test=0.180 (716.9s)
+[217/4572 2316s] recall(pares=4,K=16,V=16) N=128 seed=2 Transformer d=64 lr=0.003 wd=0.01 val=0.260 test=0.226 (825.5s)
+[218/4572 2358s] recall(pares=4,K=16,V=16) N=128 seed=2 Transformer d=64 lr=0.001 wd=0.1 val=0.240 test=0.227 (849.0s)
+[219/4572 2369s] recall(pares=4,K=16,V=16) N=512 seed=1 Transformer d=64 lr=0.003 wd=0.01 val=0.350 test=0.277 (696.3s)
+[220/4572 2379s] recall(pares=4,K=16,V=16) N=512 seed=1 Transformer d=64 lr=0.001 wd=0.1 val=0.325 test=0.276 (683.1s)
+[221/4572 2385s] recall(pares=4,K=16,V=16) N=512 seed=2 Transformer d=64 lr=0.001 wd=0.01 val=0.350 test=0.306 (687.7s)
+[222/4572 2392s] recall(pares=4,K=16,V=16) N=128 seed=1 Transformer d=64 lr=0.003 wd=0.01 val=0.245 test=0.200 (924.3s)
+[223/4572 2396s] recall(pares=4,K=16,V=16) N=512 seed=3 Transformer d=32 lr=0.003 wd=0.01 val=0.320 test=0.262 (188.2s)
+[224/4572 2475s] recall(pares=4,K=16,V=16) N=2048 seed=1 Transformer d=32 lr=0.003 wd=0.01 val=0.330 test=0.310 (207.7s)
+[225/4572 2552s] recall(pares=4,K=16,V=16) N=2048 seed=2 Transformer d=32 lr=0.003 wd=0.01 val=0.340 test=0.315 (183.4s)
+[226/4572 2583s] recall(pares=4,K=16,V=16) N=512 seed=2 Transformer d=64 lr=0.003 wd=0.01 val=0.345 test=0.289 (842.9s)
+[227/4572 2613s] recall(pares=4,K=16,V=16) N=2048 seed=3 Transformer d=32 lr=0.003 wd=0.01 val=0.355 test=0.270 (216.0s)
+[228/4572 2682s] recall(pares=4,K=16,V=16) N=512 seed=2 Transformer d=64 lr=0.001 wd=0.1 val=0.340 test=0.303 (798.0s)
+[229/4572 2689s] recall(pares=4,K=16,V=16) N=8192 seed=1 Transformer d=32 lr=0.003 wd=0.01 val=1.000 test=1.000 (76.1s)
+[230/4572 2932s] recall(pares=4,K=16,V=16) N=8192 seed=1 Transformer d=64 lr=0.001 wd=0.01 val=1.000 test=0.993 (378.0s)
+[231/4572 2961s] recall(pares=4,K=16,V=16) N=2048 seed=2 Transformer d=64 lr=0.001 wd=0.01 val=0.335 test=0.267 (644.2s)
+[232/4572 2997s] recall(pares=4,K=16,V=16) N=8192 seed=1 Transformer d=64 lr=0.001 wd=0.1 val=1.000 test=0.994 (312.8s)
+[233/4572 3001s] recall(pares=4,K=16,V=16) N=512 seed=3 Transformer d=64 lr=0.003 wd=0.01 val=0.320 test=0.251 (796.3s)
+[234/4572 3020s] recall(pares=4,K=16,V=16) N=8192 seed=1 Transformer d=64 lr=0.003 wd=0.01 val=1.000 test=0.995 (434.7s)
+[235/4572 3082s] recall(pares=4,K=16,V=16) N=512 seed=3 Transformer d=64 lr=0.001 wd=0.1 val=0.320 test=0.271 (869.1s)
+[236/4572 3109s] recall(pares=4,K=16,V=16) N=2048 seed=3 Transformer d=64 lr=0.001 wd=0.01 val=0.360 test=0.289 (722.1s)
+[237/4572 3110s] recall(pares=4,K=16,V=16) N=8192 seed=2 Transformer d=32 lr=0.003 wd=0.01 val=1.000 test=0.998 (148.0s)
+[238/4572 3213s] recall(pares=4,K=16,V=16) N=512 seed=3 Transformer d=64 lr=0.001 wd=0.01 val=0.295 test=0.299 (1249.7s)
+[239/4572 3270s] recall(pares=4,K=16,V=16) N=8192 seed=3 Transformer d=64 lr=0.001 wd=0.01 val=1.000 test=0.996 (266.8s)
+[240/4572 3326s] recall(pares=4,K=16,V=16) N=8192 seed=2 Transformer d=64 lr=0.001 wd=0.01 val=1.000 test=0.995 (635.0s)
+[241/4572 3366s] recall(pares=4,K=16,V=16) N=8192 seed=3 Transformer d=64 lr=0.001 wd=0.1 val=1.000 test=0.999 (254.7s)
+[242/4572 3369s] modadd(p=23,train=50%) N=265 seed=1 Transformer d=32 lr=0.003 wd=0.1 val=0.030 test=0.005 (98.8s)
+[243/4572 3430s] recall(pares=4,K=16,V=16) N=2048 seed=2 Transformer d=64 lr=0.003 wd=0.01 val=0.380 test=0.313 (1068.8s)
+[244/4572 3472s] modadd(p=23,train=50%) N=265 seed=1 Transformer d=32 lr=0.003 wd=1 val=0.030 test=0.000 (102.7s)
+[245/4572 3472s] recall(pares=4,K=16,V=16) N=2048 seed=1 Transformer d=64 lr=0.003 wd=0.01 val=0.350 test=0.329 (1205.5s)
+[246/4572 3497s] recall(pares=4,K=16,V=16) N=8192 seed=3 Transformer d=32 lr=0.003 wd=0.01 val=0.385 test=0.354 (414.5s)
+[247/4572 3514s] recall(pares=4,K=16,V=16) N=2048 seed=2 Transformer d=64 lr=0.001 wd=0.1 val=0.340 test=0.341 (1133.1s)
+[248/4572 3602s] modadd(p=23,train=50%) N=265 seed=2 Transformer d=32 lr=0.003 wd=0.1 val=0.015 test=0.005 (129.7s)
+[249/4572 3613s] recall(pares=4,K=16,V=16) N=8192 seed=2 Transformer d=64 lr=0.001 wd=0.1 val=1.000 test=0.990 (613.1s)
+[250/4572 3696s] recall(pares=4,K=16,V=16) N=2048 seed=1 Transformer d=64 lr=0.001 wd=0.01 val=0.425 test=0.375 (1450.9s)
+[251/4572 3714s] recall(pares=4,K=16,V=16) N=8192 seed=2 Transformer d=64 lr=0.003 wd=0.01 val=1.000 test=0.990 (778.9s)
+[252/4572 3732s] modadd(p=23,train=50%) N=265 seed=2 Transformer d=32 lr=0.003 wd=1 val=0.030 test=0.000 (130.0s)
+[253/4572 3853s] modadd(p=23,train=50%) N=265 seed=3 Transformer d=32 lr=0.003 wd=0.1 val=0.030 test=0.000 (139.4s)
+[254/4572 3873s] recall(pares=4,K=16,V=16) N=8192 seed=3 Transformer d=64 lr=0.003 wd=0.01 val=1.000 test=0.996 (850.3s)
+[255/4572 3998s] recall(pares=4,K=16,V=16) N=2048 seed=1 Transformer d=64 lr=0.001 wd=0.1 val=0.455 test=0.412 (1713.1s)
+[400/4572 3998s] xor(4 patrones) N=4 seed=3 TRN-v4 pos+rpos m=4 avg val=0.750 test=0.750 (0.0s)
+[456/4572 4012s] modadd(p=23,train=50%) N=265 seed=3 Transformer d=32 lr=0.003 wd=1 val=0.045 test=0.000 (138.9s)
+[472/4572 4089s] recall(pares=4,K=16,V=16) N=2048 seed=3 Transformer d=64 lr=0.003 wd=0.01 val=0.430 test=0.328 (1694.8s)
+[483/4572 4150s] modadd(p=23,train=50%) N=265 seed=1 Transformer d=64 lr=0.001 wd=0.1 val=0.000 test=0.000 (1039.9s)
+[489/4572 4163s] recall(pares=4,K=16,V=16) N=2048 seed=3 Transformer d=64 lr=0.001 wd=0.1 val=0.405 test=0.333 (1686.4s)
+[505/4572 4224s] modadd(p=23,train=50%) N=265 seed=1 Transformer d=64 lr=0.003 wd=0.1 val=0.015 test=0.000 (1010.7s)
+[554/4572 4338s] modadd(p=23,train=50%) N=265 seed=1 Transformer d=64 lr=0.001 wd=1 val=0.015 test=0.000 (1011.9s)
+[568/4572 4363s] modadd(p=23,train=50%) N=265 seed=1 Transformer d=64 lr=0.003 wd=1 val=0.485 test=0.505 (997.6s)
+[586/4572 4393s] modadd(p=23,train=50%) N=265 seed=2 Transformer d=64 lr=0.001 wd=0.1 val=0.015 test=0.000 (963.4s)
+[600/4572 4410s] copy(L=8,V=10) N=32 seed=2 TRN-v4 pos+rpos+3gram@fin+induct m=16 val=0.493 test=0.473 (20.7s)
+[605/4572 4417s] modadd(p=23,train=50%) N=265 seed=2 Transformer d=64 lr=0.003 wd=0.1 val=0.000 test=0.000 (944.6s)
+[625/4572 4443s] modadd(p=23,train=50%) N=265 seed=2 Transformer d=64 lr=0.001 wd=1 val=0.015 test=0.005 (945.7s)
+[629/4572 4450s] modadd(p=23,train=50%) N=265 seed=2 Transformer d=64 lr=0.003 wd=1 val=0.015 test=0.000 (935.2s)
+[688/4572 4500s] modadd(p=23,train=50%) N=265 seed=3 Transformer d=64 lr=0.001 wd=0.1 val=0.000 test=0.010 (887.1s)
+[691/4572 4506s] modadd(p=23,train=50%) N=265 seed=3 Transformer d=64 lr=0.003 wd=0.1 val=0.000 test=0.000 (809.5s)
+[731/4572 4528s] modadd(p=23,train=50%) N=265 seed=3 Transformer d=64 lr=0.001 wd=1 val=0.015 test=0.020 (796.4s)
+[747/4572 4537s] modadd(p=23,train=50%) N=265 seed=3 Transformer d=64 lr=0.003 wd=1 val=0.091 test=0.086 (684.1s)
+[800/4572 4561s] copy(L=8,V=10) N=128 seed=3 TRN-v4 pos+rpos m=1 avg val=0.988 test=0.986 (2.1s)
+[1000/4572 4629s] copy(L=8,V=10) N=512 seed=3 TRN-v3 pos+rpos+3gram@fin k=5 val=0.624 test=0.599 (0.3s)
+[1200/4572 4703s] copy(L=8,V=10) N=2048 seed=3 TRN-v3 pos+rpos+3gram@fin k=5 val=0.703 test=0.696 (1.4s)
+[1400/4572 4776s] reverse(L=8,V=10) N=32 seed=3 TRN-v4 pos+rpos+3gram@fin m=4 val=0.485 test=0.485 (3.3s)
+[1600/4572 4862s] reverse(L=8,V=10) N=128 seed=3 TRN-v3 pos+rpos+3gram+pairs k=5 val=0.482 test=0.487 (0.1s)
+[1800/4572 4929s] reverse(L=8,V=10) N=512 seed=3 TRN-v3 pos+rpos+induct k=1 val=0.481 test=0.469 (0.1s)
+[2000/4572 5002s] reverse(L=8,V=10) N=2048 seed=3 TRN-v3 pos+rpos+induct k=1 val=0.539 test=0.537 (0.7s)
+[2200/4572 5078s] sort(L=8,V=10) N=32 seed=3 TRN-v3 pos+rpos+3gram@fin+induct k=5 val=0.376 test=0.370 (0.0s)
+[2400/4572 5211s] sort(L=8,V=10) N=128 seed=3 TRN-v4 pos+rpos+3gram m=16 avg val=0.598 test=0.573 (26.6s)
+[2600/4572 5681s] sort(L=8,V=10) N=512 seed=3 TRN-v4 pos+rpos+induct m=4 val=0.676 test=0.699 (34.1s)
+[2800/4572 7384s] sentimiento(negación+pero) N=32 seed=1 TRN-v3 pos+rpos k=1 val=0.520 test=0.484 (0.0s)
+[3000/4572 7415s] sentimiento(negación+pero) N=128 seed=1 TRN-v3 pos+rpos k=5 val=0.555 test=0.552 (0.0s)
+[3200/4572 7431s] sentimiento(negación+pero) N=512 seed=1 TRN-v4 pos+rpos m=4 avg val=0.640 test=0.597 (0.5s)
+[3400/4572 7456s] sentimiento(negación+pero) N=2048 seed=1 TRN-v3 pos+rpos+3gram k=5 val=0.680 test=0.691 (0.8s)
+[3600/4572 7521s] recall(pares=4,K=16,V=16) N=128 seed=1 TRN-v4 pos+rpos+3gram m=4 val=0.230 test=0.199 (5.9s)
+[3800/4572 7683s] recall(pares=4,K=16,V=16) N=512 seed=1 TRN-v4 pos+rpos+3gram m=1 val=0.330 test=0.319 (6.4s)
+[4000/4572 7825s] recall(pares=4,K=16,V=16) N=512 seed=3 TRN-v4 pos+rpos+3gram@fin m=16 avg val=0.325 test=0.299 (40.1s)
+[4200/4572 8017s] recall(pares=4,K=16,V=16) N=8192 seed=1 TRN-v3 pos+pairs k=1 val=0.315 test=0.290 (2.7s)
+[4400/4572 8290s] modadd(p=23,train=50%) N=265 seed=1 TRN-v4 pos+pairs m=1 val=0.000 test=0.000 (0.0s)
+# Benchmark TRN vs Transformer entrenado
+
+Generado por `cargo run --release --bin bench`. Tiempo total 8318s con 16 hilos. 4572 configuraciones entrenadas.
+
+Protocolo: train/val/test disjuntos; cada modelo elige config por exactitud en **val**; se reporta **test** (1000 entradas no vistas, salvo XOR) como media ± desviación sobre 3 semilla(s). Exactitud por token (y de secuencia completa para tareas seq→seq).
+
+`TRN-unbind*` = mecanismo de unbinding del paper con binding corregido, **programado a mano** para la tarea (no aprende); se incluye como referencia, no como competidor.
+
+## xor(4 patrones)
+
+_train=test: con 4 entradas posibles no existe generalización; mide capacidad de memorizar_
+
+**Exactitud en test (por token)**
+
+| N train | Transformer | TRN-literal | TRN-v3 | TRN-v4 | mejor |
+|---|---|---|---|---|---|
+| 4 | 100.0 ± 0.0 | 50.0 ± 0.0 | 100.0 ± 0.0 | 100.0 ± 0.0 | Transformer = TRN-v3 = TRN-v4 |
+
+**Coste (media sobre semillas, config elegida)**
+
+| N train | modelo | config elegida (semilla 1) | entrenamiento (s) | inferencia (µs/ej) | tamaño |
+|---|---|---|---|---|---|
+| 4 | Transformer | d=64 lr=0.001 wd=0.01 | 1.543 | 1430.9 | 67074 parámetros f64 |
+| 4 | TRN-literal | D=10000 W=200 | 0.002 | 105.9 | 800 índices guardados |
+| 4 | TRN-v3 | pos k=1 | 0.000 | 51.4 | 1024 segmentos guardados |
+| 4 | TRN-v4 | pos+rpos+3gram m=1 | 0.001 | 16.8 | 494 contadores i32 ≠ 0 |
+
+## copy(L=8,V=10)
+
+**Exactitud en test (por token)**
+
+| N train | Transformer | TRN-literal | TRN-v3 | TRN-v4 | mejor |
+|---|---|---|---|---|---|
+| 32 | 100.0 ± 0.0 | 10.2 ± 0.3 | 42.9 ± 0.2 | 69.7 ± 0.6 | Transformer |
+| 128 | 100.0 ± 0.0 | 10.0 ± 0.3 | 57.7 ± 0.3 | 100.0 ± 0.0 | Transformer = TRN-v4 |
+| 512 | 100.0 ± 0.0 | 9.9 ± 0.3 | 69.3 ± 0.8 | 100.0 ± 0.0 | Transformer = TRN-v4 |
+| 2048 | 100.0 ± 0.0 | 10.2 ± 0.5 | 79.4 ± 0.4 | 100.0 ± 0.0 | Transformer = TRN-v4 |
+
+**Exactitud en test (secuencia completa)**
+
+| N train | Transformer | TRN-literal | TRN-v3 | TRN-v4 | mejor |
+|---|---|---|---|---|---|
+| 32 | 100.0 ± 0.0 | 0.0 ± 0.0 | 0.0 ± 0.0 | 3.8 ± 0.3 | Transformer |
+| 128 | 100.0 ± 0.0 | 0.0 ± 0.0 | 0.1 ± 0.1 | 99.6 ± 0.3 | Transformer = TRN-v4 |
+| 512 | 100.0 ± 0.0 | 0.0 ± 0.0 | 2.2 ± 0.4 | 100.0 ± 0.1 | Transformer = TRN-v4 |
+| 2048 | 100.0 ± 0.0 | 0.0 ± 0.0 | 9.9 ± 1.0 | 100.0 ± 0.0 | Transformer = TRN-v4 |
+
+**Coste (media sobre semillas, config elegida)**
+
+| N train | modelo | config elegida (semilla 1) | entrenamiento (s) | inferencia (µs/ej) | tamaño |
+|---|---|---|---|---|---|
+| 32 | Transformer | d=64 lr=0.001 wd=0.01 | 14.659 | 2323.8 | 68362 parámetros f64 |
+| 32 | TRN-literal | D=10000 W=200 | 0.036 | 243.0 | 6400 índices guardados |
+| 32 | TRN-v3 | pos k=5 | 0.007 | 184.7 | 8192 segmentos guardados |
+| 32 | TRN-v4 | pos m=16 | 7.170 | 864.5 | 213568 contadores i32 ≠ 0 |
+| 128 | Transformer | d=64 lr=0.001 wd=0.01 | 14.856 | 2266.9 | 68362 parámetros f64 |
+| 128 | TRN-literal | D=10000 W=200 | 0.064 | 215.5 | 25600 índices guardados |
+| 128 | TRN-v3 | pos+rpos k=5 | 0.022 | 194.0 | 32768 segmentos guardados |
+| 128 | TRN-v4 | pos m=4 | 1.480 | 683.3 | 202422 contadores i32 ≠ 0 |
+| 512 | Transformer | d=64 lr=0.001 wd=0.01 | 15.907 | 2196.1 | 68362 parámetros f64 |
+| 512 | TRN-literal | D=10000 W=200 | 0.398 | 503.4 | 102400 índices guardados |
+| 512 | TRN-v3 | pos k=5 | 0.085 | 200.4 | 131072 segmentos guardados |
+| 512 | TRN-v4 | pos m=1 | 0.361 | 399.7 | 163610 contadores i32 ≠ 0 |
+| 2048 | Transformer | d=64 lr=0.001 wd=0.01 | 16.279 | 2001.5 | 68362 parámetros f64 |
+| 2048 | TRN-literal | D=10000 W=200 | 1.120 | 2092.4 | 409600 índices guardados |
+| 2048 | TRN-v3 | pos+rpos k=5 | 0.305 | 571.3 | 524288 segmentos guardados |
+| 2048 | TRN-v4 | pos m=1 | 0.744 | 323.8 | 159032 contadores i32 ≠ 0 |
+
+## reverse(L=8,V=10)
+
+**Exactitud en test (por token)**
+
+| N train | Transformer | TRN-literal | TRN-v3 | TRN-v4 | mejor |
+|---|---|---|---|---|---|
+| 32 | 99.4 ± 0.1 | 10.2 ± 0.3 | 42.9 ± 0.2 | 69.7 ± 0.6 | Transformer |
+| 128 | 99.9 ± 0.1 | 10.0 ± 0.3 | 57.7 ± 0.3 | 100.0 ± 0.0 | Transformer = TRN-v4 |
+| 512 | 100.0 ± 0.0 | 9.9 ± 0.3 | 69.3 ± 0.8 | 100.0 ± 0.0 | Transformer = TRN-v4 |
+| 2048 | 100.0 ± 0.0 | 10.2 ± 0.5 | 79.4 ± 0.4 | 100.0 ± 0.0 | Transformer = TRN-v4 |
+
+**Exactitud en test (secuencia completa)**
+
+| N train | Transformer | TRN-literal | TRN-v3 | TRN-v4 | mejor |
+|---|---|---|---|---|---|
+| 32 | 95.2 ± 0.9 | 0.0 ± 0.0 | 0.0 ± 0.0 | 3.8 ± 0.3 | Transformer |
+| 128 | 99.6 ± 0.5 | 0.0 ± 0.0 | 0.1 ± 0.1 | 99.6 ± 0.3 | Transformer = TRN-v4 |
+| 512 | 99.8 ± 0.2 | 0.0 ± 0.0 | 2.2 ± 0.4 | 100.0 ± 0.1 | Transformer = TRN-v4 |
+| 2048 | 100.0 ± 0.1 | 0.0 ± 0.0 | 9.9 ± 1.0 | 100.0 ± 0.0 | Transformer = TRN-v4 |
+
+**Coste (media sobre semillas, config elegida)**
+
+| N train | modelo | config elegida (semilla 1) | entrenamiento (s) | inferencia (µs/ej) | tamaño |
+|---|---|---|---|---|---|
+| 32 | Transformer | d=64 lr=0.003 wd=0.01 | 382.513 | 1959.1 | 68362 parámetros f64 |
+| 32 | TRN-literal | D=10000 W=200 | 0.017 | 218.4 | 6400 índices guardados |
+| 32 | TRN-v3 | pos k=5 | 0.004 | 189.9 | 8192 segmentos guardados |
+| 32 | TRN-v4 | pos m=16 | 2.613 | 319.7 | 213568 contadores i32 ≠ 0 |
+| 128 | Transformer | d=64 lr=0.001 wd=0.01 | 20.070 | 2049.0 | 68362 parámetros f64 |
+| 128 | TRN-literal | D=10000 W=200 | 0.081 | 322.6 | 25600 índices guardados |
+| 128 | TRN-v3 | pos+rpos k=5 | 0.022 | 189.5 | 32768 segmentos guardados |
+| 128 | TRN-v4 | pos m=4 | 1.233 | 342.6 | 202422 contadores i32 ≠ 0 |
+| 512 | Transformer | d=64 lr=0.001 wd=0.01 | 14.487 | 1695.4 | 68362 parámetros f64 |
+| 512 | TRN-literal | D=10000 W=200 | 0.519 | 776.6 | 102400 índices guardados |
+| 512 | TRN-v3 | pos k=5 | 0.097 | 267.1 | 131072 segmentos guardados |
+| 512 | TRN-v4 | pos m=1 | 0.325 | 375.1 | 163610 contadores i32 ≠ 0 |
+| 2048 | Transformer | d=64 lr=0.001 wd=0.01 | 14.402 | 2417.6 | 68362 parámetros f64 |
+| 2048 | TRN-literal | D=10000 W=200 | 1.091 | 2277.8 | 409600 índices guardados |
+| 2048 | TRN-v3 | pos+rpos k=5 | 0.338 | 544.9 | 524288 segmentos guardados |
+| 2048 | TRN-v4 | pos m=1 | 1.133 | 429.2 | 159032 contadores i32 ≠ 0 |
+
+## sort(L=8,V=10)
+
+**Exactitud en test (por token)**
+
+| N train | Transformer | TRN-literal | TRN-v3 | TRN-v4 | mejor |
+|---|---|---|---|---|---|
+| 32 | 49.0 ± 1.2 | 25.5 ± 2.3 | 40.1 ± 0.5 | 43.4 ± 1.7 | Transformer |
+| 128 | 67.1 ± 1.4 | 25.8 ± 5.1 | 44.6 ± 1.5 | 56.3 ± 1.2 | Transformer |
+| 512 | 99.6 ± 0.0 | 22.6 ± 4.9 | 49.7 ± 0.8 | 78.3 ± 0.6 | Transformer |
+| 2048 | 99.9 ± 0.1 | 26.6 ± 4.1 | 52.9 ± 0.5 | 97.4 ± 0.4 | Transformer |
+
+**Exactitud en test (secuencia completa)**
+
+| N train | Transformer | TRN-literal | TRN-v3 | TRN-v4 | mejor |
+|---|---|---|---|---|---|
+| 32 | 0.3 ± 0.1 | 0.0 ± 0.0 | 0.1 ± 0.1 | 0.3 ± 0.2 | Transformer = TRN-literal = TRN-v3 = TRN-v4 |
+| 128 | 3.4 ± 0.6 | 0.0 ± 0.1 | 0.2 ± 0.1 | 1.6 ± 0.6 | Transformer |
+| 512 | 97.5 ± 0.4 | 0.0 ± 0.0 | 0.3 ± 0.1 | 16.5 ± 1.1 | Transformer |
+| 2048 | 99.2 ± 1.0 | 0.0 ± 0.0 | 0.6 ± 0.2 | 84.3 ± 2.4 | Transformer |
+
+**Coste (media sobre semillas, config elegida)**
+
+| N train | modelo | config elegida (semilla 1) | entrenamiento (s) | inferencia (µs/ej) | tamaño |
+|---|---|---|---|---|---|
+| 32 | Transformer | d=64 lr=0.003 wd=0.01 | 232.253 | 1856.8 | 68362 parámetros f64 |
+| 32 | TRN-literal | D=10000 W=200 | 0.016 | 218.8 | 6400 índices guardados |
+| 32 | TRN-v3 | pos+rpos+3gram k=5 | 0.011 | 324.6 | 8192 segmentos guardados |
+| 32 | TRN-v4 | pos+rpos+3gram m=16 | 6.906 | 2035.7 | 287353 contadores i32 ≠ 0 |
+| 128 | Transformer | d=64 lr=0.001 wd=0.1 | 456.478 | 2031.9 | 68362 parámetros f64 |
+| 128 | TRN-literal | D=10000 W=200 | 0.081 | 344.7 | 25600 índices guardados |
+| 128 | TRN-v3 | pos+rpos+3gram@fin k=5 | 0.035 | 298.6 | 32768 segmentos guardados |
+| 128 | TRN-v4 | pos+rpos+3gram m=16 | 16.496 | 1995.7 | 301703 contadores i32 ≠ 0 |
+| 512 | Transformer | d=64 lr=0.003 wd=0.01 | 341.208 | 1246.5 | 68362 parámetros f64 |
+| 512 | TRN-literal | D=10000 W=200 | 0.368 | 498.8 | 102400 índices guardados |
+| 512 | TRN-v3 | pos+rpos+3gram k=5 | 0.145 | 366.8 | 131072 segmentos guardados |
+| 512 | TRN-v4 | pos+rpos m=4 | 66.926 | 592.6 | 239677 contadores i32 ≠ 0 |
+| 2048 | Transformer | d=64 lr=0.003 wd=0.01 | 247.843 | 2062.8 | 68362 parámetros f64 |
+| 2048 | TRN-literal | D=10000 W=200 | 0.973 | 2036.6 | 409600 índices guardados |
+| 2048 | TRN-v3 | pos+rpos+3gram k=5 | 0.805 | 969.0 | 524288 segmentos guardados |
+| 2048 | TRN-v4 | pos+rpos m=1 | 254.612 | 1037.8 | 247616 contadores i32 ≠ 0 |
+
+## sentimiento(negación+pero)
+
+_etiqueta = polaridad de la última cláusula, invertida por 'no'_
+
+**Exactitud en test (por token)**
+
+| N train | Transformer | TRN-literal | TRN-v3 | TRN-v4 | mejor |
+|---|---|---|---|---|---|
+| 32 | 51.0 ± 2.4 | 50.9 ± 1.5 | 56.2 ± 1.3 | 54.4 ± 1.4 | TRN-v3 |
+| 128 | 57.2 ± 5.7 | 49.6 ± 0.4 | 70.3 ± 2.9 | 68.3 ± 4.2 | TRN-v3 |
+| 512 | 98.6 ± 1.7 | 50.7 ± 1.4 | 78.4 ± 3.9 | 85.9 ± 2.3 | Transformer |
+| 2048 | 100.0 ± 0.1 | 50.8 ± 2.9 | 92.3 ± 0.8 | 99.6 ± 0.3 | Transformer = TRN-v4 |
+
+**Coste (media sobre semillas, config elegida)**
+
+| N train | modelo | config elegida (semilla 1) | entrenamiento (s) | inferencia (µs/ej) | tamaño |
+|---|---|---|---|---|---|
+| 32 | Transformer | d=64 lr=0.003 wd=0.01 | 183.486 | 2441.4 | 69058 parámetros f64 |
+| 32 | TRN-literal | D=10000 W=200 | 0.026 | 295.3 | 6400 índices guardados |
+| 32 | TRN-v3 | pos+rpos+3gram@fin k=1 | 0.015 | 338.3 | 8192 segmentos guardados |
+| 32 | TRN-v4 | pos+rpos+3gram@fin+induct m=4 | 0.069 | 168.3 | 7810 contadores i32 ≠ 0 |
+| 128 | Transformer | d=32 lr=0.003 wd=0.01 | 129.729 | 995.0 | 18146 parámetros f64 |
+| 128 | TRN-literal | D=10000 W=200 | 0.076 | 448.3 | 25600 índices guardados |
+| 128 | TRN-v3 | pos+rpos+induct k=1 | 0.045 | 540.0 | 32768 segmentos guardados |
+| 128 | TRN-v4 | pos+rpos+3gram@fin+induct m=16 | 0.262 | 98.2 | 8146 contadores i32 ≠ 0 |
+| 512 | Transformer | d=32 lr=0.003 wd=0.01 | 67.181 | 1669.6 | 18146 parámetros f64 |
+| 512 | TRN-literal | D=10000 W=200 | 0.404 | 1432.7 | 102400 índices guardados |
+| 512 | TRN-v3 | pos+rpos+induct k=5 | 0.274 | 639.0 | 131072 segmentos guardados |
+| 512 | TRN-v4 | pos+rpos+3gram@fin+induct m=16 | 0.645 | 103.1 | 8178 contadores i32 ≠ 0 |
+| 2048 | Transformer | d=64 lr=0.001 wd=0.01 | 46.829 | 2589.0 | 69058 parámetros f64 |
+| 2048 | TRN-literal | D=10000 W=200 | 2.463 | 4627.4 | 409600 índices guardados |
+| 2048 | TRN-v3 | pos+rpos+induct k=5 | 0.540 | 977.5 | 524288 segmentos guardados |
+| 2048 | TRN-v4 | pos+rpos+3gram m=1 | 1.568 | 114.4 | 8142 contadores i32 ≠ 0 |
+
+## recall(pares=4,K=16,V=16)
+
+_la salida se evalúa solo en la última posición_
+
+**Exactitud en test (por token)**
+
+| N train | Transformer | TRN-literal | TRN-v3 | TRN-v4 | TRN-unbind* | mejor |
+|---|---|---|---|---|---|---|
+| 128 | 20.5 ± 1.9 | 5.4 ± 0.6 | 28.3 ± 1.7 | 72.1 ± 3.3 | 100.0 ± 0.0 | TRN-v4 |
+| 512 | 27.8 ± 2.8 | 5.8 ± 0.5 | 38.1 ± 1.2 | 98.3 ± 1.6 | 100.0 ± 0.0 | TRN-v4 |
+| 2048 | 35.1 ± 5.3 | 6.0 ± 0.6 | 47.6 ± 1.6 | 99.9 ± 0.2 | 100.0 ± 0.0 | TRN-v4 |
+| 8192 | 99.5 ± 0.2 | 6.3 ± 0.3 | 57.2 ± 3.9 | 100.0 ± 0.0 | 100.0 ± 0.0 | TRN-v4 |
+
+**Coste (media sobre semillas, config elegida)**
+
+| N train | modelo | config elegida (semilla 1) | entrenamiento (s) | inferencia (µs/ej) | tamaño |
+|---|---|---|---|---|---|
+| 128 | Transformer | d=64 lr=0.003 wd=0.01 | 643.590 | 1040.8 | 70224 parámetros f64 |
+| 128 | TRN-literal | D=10000 W=200 | 0.213 | 519.7 | 25600 índices guardados |
+| 128 | TRN-v3 | pos+rpos+induct k=5 | 0.034 | 315.7 | 32768 segmentos guardados |
+| 128 | TRN-v4 | pos+rpos+induct m=16 | 9.576 | 2022.8 | 64465 contadores i32 ≠ 0 |
+| 128 | TRN-unbind* | W=256 L=64 | 0.000 | 151.0 | 0  |
+| 512 | Transformer | d=64 lr=0.003 wd=0.01 | 726.771 | 2457.5 | 70224 parámetros f64 |
+| 512 | TRN-literal | D=10000 W=200 | 0.579 | 808.6 | 102400 índices guardados |
+| 512 | TRN-v3 | pos+rpos+induct k=5 | 0.147 | 332.3 | 131072 segmentos guardados |
+| 512 | TRN-v4 | pos+rpos+induct m=1 | 2.933 | 2326.8 | 59972 contadores i32 ≠ 0 |
+| 512 | TRN-unbind* | W=256 L=64 | 0.000 | 142.4 | 0  |
+| 2048 | Transformer | d=64 lr=0.001 wd=0.1 | 1492.223 | 2465.1 | 70224 parámetros f64 |
+| 2048 | TRN-literal | D=10000 W=200 | 2.339 | 2080.5 | 409600 índices guardados |
+| 2048 | TRN-v3 | pos+rpos+induct k=5 | 0.541 | 692.3 | 524288 segmentos guardados |
+| 2048 | TRN-v4 | pos+rpos+induct m=1 | 1.099 | 1656.6 | 60178 contadores i32 ≠ 0 |
+| 2048 | TRN-unbind* | W=256 L=64 | 0.000 | 163.8 | 0  |
+| 8192 | Transformer | d=64 lr=0.001 wd=0.01 | 426.598 | 2120.0 | 70224 parámetros f64 |
+| 8192 | TRN-literal | D=10000 W=200 | 11.439 | 10642.3 | 1638400 índices guardados |
+| 8192 | TRN-v3 | pos+rpos+induct k=5 | 3.455 | 2849.2 | 2097152 segmentos guardados |
+| 8192 | TRN-v4 | pos+rpos+induct m=1 | 1.358 | 2337.5 | 60390 contadores i32 ≠ 0 |
+| 8192 | TRN-unbind* | W=256 L=64 | 0.000 | 187.8 | 0  |
+
+## modadd(p=23,train=50%)
+
+_test = pares (a,b) nunca vistos_
+
+**Exactitud en test (por token)**
+
+| N train | Transformer | TRN-literal | TRN-v3 | TRN-v4 | mejor |
+|---|---|---|---|---|---|
+| 265 | 19.7 ± 27.0 | 1.0 ± 0.5 | 0.0 ± 0.0 | 0.0 ± 0.0 | Transformer |
+
+**Coste (media sobre semillas, config elegida)**
+
+| N train | modelo | config elegida (semilla 1) | entrenamiento (s) | inferencia (µs/ej) | tamaño |
+|---|---|---|---|---|---|
+| 265 | Transformer | d=64 lr=0.003 wd=1 | 603.931 | 312.7 | 71127 parámetros f64 |
+| 265 | TRN-literal | D=10000 W=200 | 0.039 | 802.9 | 53000 índices guardados |
+| 265 | TRN-v3 | pos k=1 | 0.020 | 97.1 | 67840 segmentos guardados |
+| 265 | TRN-v4 | pos m=1 | 0.035 | 8.1 | 17362 contadores i32 ≠ 0 |
+
+## Resumen TRN-v4 vs Transformer (exactitud por token en test)
+
+| tarea | N train | TRN-v4 | Transformer | Δ (puntos) | veredicto |
+|---|---|---|---|---|---|
+| xor(4 patrones) | 4 | 100.0 | 100.0 | +0.0 | empate (±0.5) |
+| copy(L=8,V=10) | 32 | 69.7 | 100.0 | -30.3 | Transformer gana |
+| copy(L=8,V=10) | 128 | 100.0 | 100.0 | -0.0 | empate (±0.5) |
+| copy(L=8,V=10) | 512 | 100.0 | 100.0 | -0.0 | empate (±0.5) |
+| copy(L=8,V=10) | 2048 | 100.0 | 100.0 | +0.0 | empate (±0.5) |
+| reverse(L=8,V=10) | 32 | 69.7 | 99.4 | -29.7 | Transformer gana |
+| reverse(L=8,V=10) | 128 | 100.0 | 99.9 | +0.0 | empate (±0.5) |
+| reverse(L=8,V=10) | 512 | 100.0 | 100.0 | +0.0 | empate (±0.5) |
+| reverse(L=8,V=10) | 2048 | 100.0 | 100.0 | +0.0 | empate (±0.5) |
+| sort(L=8,V=10) | 32 | 43.4 | 49.0 | -5.6 | Transformer gana |
+| sort(L=8,V=10) | 128 | 56.3 | 67.1 | -10.8 | Transformer gana |
+| sort(L=8,V=10) | 512 | 78.3 | 99.6 | -21.4 | Transformer gana |
+| sort(L=8,V=10) | 2048 | 97.4 | 99.9 | -2.5 | Transformer gana |
+| sentimiento(negación+pero) | 32 | 54.4 | 51.0 | +3.4 | TRN-v4 gana |
+| sentimiento(negación+pero) | 128 | 68.3 | 57.2 | +11.1 | TRN-v4 gana |
+| sentimiento(negación+pero) | 512 | 85.9 | 98.6 | -12.7 | Transformer gana |
+| sentimiento(negación+pero) | 2048 | 99.6 | 100.0 | -0.3 | empate (±0.5) |
+| recall(pares=4,K=16,V=16) | 128 | 72.1 | 20.5 | +51.6 | TRN-v4 gana |
+| recall(pares=4,K=16,V=16) | 512 | 98.3 | 27.8 | +70.5 | TRN-v4 gana |
+| recall(pares=4,K=16,V=16) | 2048 | 99.9 | 35.1 | +64.8 | TRN-v4 gana |
+| recall(pares=4,K=16,V=16) | 8192 | 100.0 | 99.5 | +0.5 | TRN-v4 gana |
+| modadd(p=23,train=50%) | 265 | 0.0 | 19.7 | -19.7 | Transformer gana |
+
