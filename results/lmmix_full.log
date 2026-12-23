@@ -1,0 +1,178 @@
+frac=1 train=[0,953661) val=[953661,1003854) test=[1003854,1115394)
+  fit Chars(5): 2.8s
+  fit Words: 2.8s
+  fit Line: 1.3s
+  fit Skip: 1.6s
+val 2.2394  chars5 words=false line=false skip=false induccion=[] ventana=1000 α=0.002
+val 2.2394  chars5 words=false line=false skip=false induccion=[] ventana=1000 α=0.02
+val 2.1704  chars5 words=false line=false skip=false induccion=[3] ventana=1000 α=0.002
+val 2.1614  chars5 words=false line=false skip=false induccion=[3] ventana=1000 α=0.02
+val 2.1550  chars5 words=false line=false skip=false induccion=[3] ventana=4000 α=0.002
+val 2.1416  chars5 words=false line=false skip=false induccion=[3] ventana=4000 α=0.02
+val 2.1638  chars5 words=false line=false skip=false induccion=[2, 4, 6, 10] ventana=1000 α=0.002
+val 2.1626  chars5 words=false line=false skip=false induccion=[2, 4, 6, 10] ventana=1000 α=0.02
+val 2.1397  chars5 words=false line=false skip=false induccion=[2, 4, 6, 10] ventana=4000 α=0.002
+val 2.1337  chars5 words=false line=false skip=false induccion=[2, 4, 6, 10] ventana=4000 α=0.02
+val 2.2237  chars5 words=true line=false skip=false induccion=[] ventana=1000 α=0.002
+val 2.2145  chars5 words=true line=false skip=false induccion=[] ventana=1000 α=0.02
+val 2.1558  chars5 words=true line=false skip=false induccion=[3] ventana=1000 α=0.002
+val 2.1348  chars5 words=true line=false skip=false induccion=[3] ventana=1000 α=0.02
+val 2.1408  chars5 words=true line=false skip=false induccion=[3] ventana=4000 α=0.002
+val 2.1160  chars5 words=true line=false skip=false induccion=[3] ventana=4000 α=0.02
+val 2.1471  chars5 words=true line=false skip=false induccion=[2, 4, 6, 10] ventana=1000 α=0.002
+val 2.1341  chars5 words=true line=false skip=false induccion=[2, 4, 6, 10] ventana=1000 α=0.02
+val 2.1245  chars5 words=true line=false skip=false induccion=[2, 4, 6, 10] ventana=4000 α=0.002
+val 2.1063  chars5 words=true line=false skip=false induccion=[2, 4, 6, 10] ventana=4000 α=0.02
+val 2.2048  chars5 words=true line=true skip=false induccion=[] ventana=1000 α=0.002
+val 2.1991  chars5 words=true line=true skip=false induccion=[] ventana=1000 α=0.02
+val 2.1384  chars5 words=true line=true skip=false induccion=[3] ventana=1000 α=0.002
+val 2.1212  chars5 words=true line=true skip=false induccion=[3] ventana=1000 α=0.02
+val 2.1233  chars5 words=true line=true skip=false induccion=[3] ventana=4000 α=0.002
+val 2.1024  chars5 words=true line=true skip=false induccion=[3] ventana=4000 α=0.02
+val 2.1285  chars5 words=true line=true skip=false induccion=[2, 4, 6, 10] ventana=1000 α=0.002
+val 2.1177  chars5 words=true line=true skip=false induccion=[2, 4, 6, 10] ventana=1000 α=0.02
+val 2.1061  chars5 words=true line=true skip=false induccion=[2, 4, 6, 10] ventana=4000 α=0.002
+val 2.0909  chars5 words=true line=true skip=false induccion=[2, 4, 6, 10] ventana=4000 α=0.02
+val 2.2058  chars5 words=true line=true skip=true induccion=[] ventana=1000 α=0.002
+val 2.2032  chars5 words=true line=true skip=true induccion=[] ventana=1000 α=0.02
+val 2.1407  chars5 words=true line=true skip=true induccion=[3] ventana=1000 α=0.002
+val 2.1278  chars5 words=true line=true skip=true induccion=[3] ventana=1000 α=0.02
+val 2.1255  chars5 words=true line=true skip=true induccion=[3] ventana=4000 α=0.002
+val 2.1091  chars5 words=true line=true skip=true induccion=[3] ventana=4000 α=0.02
+val 2.1304  chars5 words=true line=true skip=true induccion=[2, 4, 6, 10] ventana=1000 α=0.002
+val 2.1222  chars5 words=true line=true skip=true induccion=[2, 4, 6, 10] ventana=1000 α=0.02
+val 2.1083  chars5 words=true line=true skip=true induccion=[2, 4, 6, 10] ventana=4000 α=0.002
+val 2.0957  chars5 words=true line=true skip=true induccion=[2, 4, 6, 10] ventana=4000 α=0.02
+  fit Chars(6): 3.4s
+  fit Words: 2.7s
+  fit Line: 1.1s
+  fit Skip: 1.2s
+val 2.2324  chars6 words=false line=false skip=false induccion=[] ventana=1000 α=0.002
+val 2.2324  chars6 words=false line=false skip=false induccion=[] ventana=1000 α=0.02
+val 2.1702  chars6 words=false line=false skip=false induccion=[3] ventana=1000 α=0.002
+val 2.1582  chars6 words=false line=false skip=false induccion=[3] ventana=1000 α=0.02
+val 2.1521  chars6 words=false line=false skip=false induccion=[3] ventana=4000 α=0.002
+val 2.1355  chars6 words=false line=false skip=false induccion=[3] ventana=4000 α=0.02
+val 2.1585  chars6 words=false line=false skip=false induccion=[2, 4, 6, 10] ventana=1000 α=0.002
+val 2.1570  chars6 words=false line=false skip=false induccion=[2, 4, 6, 10] ventana=1000 α=0.02
+val 2.1346  chars6 words=false line=false skip=false induccion=[2, 4, 6, 10] ventana=4000 α=0.002
+val 2.1282  chars6 words=false line=false skip=false induccion=[2, 4, 6, 10] ventana=4000 α=0.02
+val 2.2187  chars6 words=true line=false skip=false induccion=[] ventana=1000 α=0.002
+val 2.2129  chars6 words=true line=false skip=false induccion=[] ventana=1000 α=0.02
+val 2.1572  chars6 words=true line=false skip=false induccion=[3] ventana=1000 α=0.002
+val 2.1364  chars6 words=true line=false skip=false induccion=[3] ventana=1000 α=0.02
+val 2.1402  chars6 words=true line=false skip=false induccion=[3] ventana=4000 α=0.002
+val 2.1148  chars6 words=true line=false skip=false induccion=[3] ventana=4000 α=0.02
+val 2.1434  chars6 words=true line=false skip=false induccion=[2, 4, 6, 10] ventana=1000 α=0.002
+val 2.1328  chars6 words=true line=false skip=false induccion=[2, 4, 6, 10] ventana=1000 α=0.02
+val 2.1204  chars6 words=true line=false skip=false induccion=[2, 4, 6, 10] ventana=4000 α=0.002
+val 2.1051  chars6 words=true line=false skip=false induccion=[2, 4, 6, 10] ventana=4000 α=0.02
+val 2.1956  chars6 words=true line=true skip=false induccion=[] ventana=1000 α=0.002
+val 2.1938  chars6 words=true line=true skip=false induccion=[] ventana=1000 α=0.02
+val 2.1364  chars6 words=true line=true skip=false induccion=[3] ventana=1000 α=0.002
+val 2.1196  chars6 words=true line=true skip=false induccion=[3] ventana=1000 α=0.02
+val 2.1191  chars6 words=true line=true skip=false induccion=[3] ventana=4000 α=0.002
+val 2.0982  chars6 words=true line=true skip=false induccion=[3] ventana=4000 α=0.02
+val 2.1217  chars6 words=true line=true skip=false induccion=[2, 4, 6, 10] ventana=1000 α=0.002
+val 2.1142  chars6 words=true line=true skip=false induccion=[2, 4, 6, 10] ventana=1000 α=0.02
+val 2.0992  chars6 words=true line=true skip=false induccion=[2, 4, 6, 10] ventana=4000 α=0.002
+val 2.0879  chars6 words=true line=true skip=false induccion=[2, 4, 6, 10] ventana=4000 α=0.02
+val 2.1965  chars6 words=true line=true skip=true induccion=[] ventana=1000 α=0.002
+val 2.1981  chars6 words=true line=true skip=true induccion=[] ventana=1000 α=0.02
+val 2.1386  chars6 words=true line=true skip=true induccion=[3] ventana=1000 α=0.002
+val 2.1261  chars6 words=true line=true skip=true induccion=[3] ventana=1000 α=0.02
+val 2.1216  chars6 words=true line=true skip=true induccion=[3] ventana=4000 α=0.002
+val 2.1050  chars6 words=true line=true skip=true induccion=[3] ventana=4000 α=0.02
+val 2.1238  chars6 words=true line=true skip=true induccion=[2, 4, 6, 10] ventana=1000 α=0.002
+val 2.1189  chars6 words=true line=true skip=true induccion=[2, 4, 6, 10] ventana=1000 α=0.02
+val 2.1015  chars6 words=true line=true skip=true induccion=[2, 4, 6, 10] ventana=4000 α=0.002
+val 2.0931  chars6 words=true line=true skip=true induccion=[2, 4, 6, 10] ventana=4000 α=0.02
+  fit Chars(8): 5.1s
+  fit Words: 2.6s
+  fit Line: 1.0s
+  fit Skip: 1.5s
+val 2.2419  chars8 words=false line=false skip=false induccion=[] ventana=1000 α=0.002
+val 2.2419  chars8 words=false line=false skip=false induccion=[] ventana=1000 α=0.02
+val 2.1745  chars8 words=false line=false skip=false induccion=[3] ventana=1000 α=0.002
+val 2.1601  chars8 words=false line=false skip=false induccion=[3] ventana=1000 α=0.02
+val 2.1545  chars8 words=false line=false skip=false induccion=[3] ventana=4000 α=0.002
+val 2.1351  chars8 words=false line=false skip=false induccion=[3] ventana=4000 α=0.02
+val 2.1712  chars8 words=false line=false skip=false induccion=[2, 4, 6, 10] ventana=1000 α=0.002
+val 2.1627  chars8 words=false line=false skip=false induccion=[2, 4, 6, 10] ventana=1000 α=0.02
+val 2.1476  chars8 words=false line=false skip=false induccion=[2, 4, 6, 10] ventana=4000 α=0.002
+val 2.1336  chars8 words=false line=false skip=false induccion=[2, 4, 6, 10] ventana=4000 α=0.02
+val 2.2215  chars8 words=true line=false skip=false induccion=[] ventana=1000 α=0.002
+val 2.2156  chars8 words=true line=false skip=false induccion=[] ventana=1000 α=0.02
+val 2.1543  chars8 words=true line=false skip=false induccion=[3] ventana=1000 α=0.002
+val 2.1309  chars8 words=true line=false skip=false induccion=[3] ventana=1000 α=0.02
+val 2.1349  chars8 words=true line=false skip=false induccion=[3] ventana=4000 α=0.002
+val 2.1069  chars8 words=true line=false skip=false induccion=[3] ventana=4000 α=0.02
+val 2.1493  chars8 words=true line=false skip=false induccion=[2, 4, 6, 10] ventana=1000 α=0.002
+val 2.1321  chars8 words=true line=false skip=false induccion=[2, 4, 6, 10] ventana=1000 α=0.02
+val 2.1263  chars8 words=true line=false skip=false induccion=[2, 4, 6, 10] ventana=4000 α=0.002
+val 2.1049  chars8 words=true line=false skip=false induccion=[2, 4, 6, 10] ventana=4000 α=0.02
+val 2.1962  chars8 words=true line=true skip=false induccion=[] ventana=1000 α=0.002
+val 2.1950  chars8 words=true line=true skip=false induccion=[] ventana=1000 α=0.02
+val 2.1316  chars8 words=true line=true skip=false induccion=[3] ventana=1000 α=0.002
+val 2.1124  chars8 words=true line=true skip=false induccion=[3] ventana=1000 α=0.02
+val 2.1125  chars8 words=true line=true skip=false induccion=[3] ventana=4000 α=0.002
+val 2.0889  chars8 words=true line=true skip=false induccion=[3] ventana=4000 α=0.02
+val 2.1263  chars8 words=true line=true skip=false induccion=[2, 4, 6, 10] ventana=1000 α=0.002
+val 2.1122  chars8 words=true line=true skip=false induccion=[2, 4, 6, 10] ventana=1000 α=0.02
+val 2.1041  chars8 words=true line=true skip=false induccion=[2, 4, 6, 10] ventana=4000 α=0.002
+val 2.0861  chars8 words=true line=true skip=false induccion=[2, 4, 6, 10] ventana=4000 α=0.02
+val 2.1971  chars8 words=true line=true skip=true induccion=[] ventana=1000 α=0.002
+val 2.1998  chars8 words=true line=true skip=true induccion=[] ventana=1000 α=0.02
+val 2.1344  chars8 words=true line=true skip=true induccion=[3] ventana=1000 α=0.002
+val 2.1187  chars8 words=true line=true skip=true induccion=[3] ventana=1000 α=0.02
+val 2.1154  chars8 words=true line=true skip=true induccion=[3] ventana=4000 α=0.002
+val 2.0954  chars8 words=true line=true skip=true induccion=[3] ventana=4000 α=0.02
+val 2.1282  chars8 words=true line=true skip=true induccion=[2, 4, 6, 10] ventana=1000 α=0.002
+val 2.1168  chars8 words=true line=true skip=true induccion=[2, 4, 6, 10] ventana=1000 α=0.02
+val 2.1062  chars8 words=true line=true skip=true induccion=[2, 4, 6, 10] ventana=4000 α=0.002
+val 2.0910  chars8 words=true line=true skip=true induccion=[2, 4, 6, 10] ventana=4000 α=0.02
+MEJOR val 2.0861: chars8 words=true line=true skip=false induccion=[2, 4, 6, 10] ventana=4000 α=0.02
+TEST congelado: 2.1231 bpc, exactitud 57.5% (ajuste final 8.6s, inferencia 102 µs/carácter)
+TEST online (pesos de mezcla se siguen actualizando; memorias fijas): 2.1199 bpc, exactitud 57.0%
+pesos finales por selector (orden: chars, aux…, inducción…):
+  sel0: 0.080 0.035 0.514 0.119 0.058 0.089 0.105
+  sel1: 0.040 0.029 0.642 0.152 0.029 0.038 0.069
+  sel2: 0.180 0.284 0.232 0.056 0.026 0.068 0.154
+  sel3: 0.190 0.437 0.166 0.036 0.028 0.036 0.107
+  sel4: 0.366 0.158 0.029 0.043 0.126 0.137 0.141
+  sel5: 0.487 0.262 0.021 0.018 0.035 0.057 0.121
+  sel6: 0.065 0.054 0.651 0.029 0.042 0.071 0.088
+  sel7: 0.111 0.070 0.619 0.015 0.041 0.049 0.095
+MUESTRA:
+ROMEO:
+I have an mad.
+
+Clown:
+No; and 'dovely
+would horse.
+
+Clown:
+Not with your highness what depending to her be consul:
+MENENIUS:
+how
+No ther his offended out of theserve
+Young till Edward with the wish.
+
+DUKE OF AUMERLE:
+Nor I.
+
+VOLUMNIA:
+I cannot be found; shape none yet.
+
+FRIAR LAURENCE:
+How!
+
+BUCKINGHAM:
+And, when he miserable forgot round where I will raise her by the fair 'scapet'st his power,
+To tear the bound to renown by my fair sorrow:
+Thou hast swoon; nam arms, my neighbour,--
+
+Anmore.
+
+G
+tiempo total CPU (1 hilo) incl. búsqueda: 1169s (ajustes en búsqueda 27s)

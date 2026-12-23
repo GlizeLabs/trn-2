@@ -504,6 +504,14 @@ impl Params {
         self.decay.push(decay);
         self.w.len() - 1
     }
+    /// Contenedor de gradientes con las mismas formas (para acumular en paralelo).
+    pub fn zeros_like(&self) -> Params {
+        let mut p = Params::new();
+        for (w, d) in self.w.iter().zip(&self.decay) {
+            p.add(Mat::zeros(w.r, w.c), *d);
+        }
+        p
+    }
     pub fn count(&self) -> usize {
         self.w.iter().map(|m| m.v.len()).sum()
     }

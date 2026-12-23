@@ -164,6 +164,16 @@ impl Transformer {
             .collect()
     }
 
+    /// Pérdida y gradiente de un ejemplo acumulando en un contenedor externo (`g.g`); no toca self.
+    pub fn loss_grad_into(&self, ids: &[usize], tg: &[usize], g: &mut Params) -> f64 {
+        let mut gr = Graph::new();
+        let lo = self.forward(&mut gr, ids);
+        let l = gr.cross_entropy(lo, tg);
+        let val = gr.val(l).v[0];
+        gr.backward(l, g);
+        val
+    }
+
     /// Pérdida y gradiente de un ejemplo (acumula en p.g).
     pub fn loss_grad(&mut self, ids: &[usize], tg: &[usize]) -> f64 {
         let mut g = Graph::new();
@@ -271,6 +281,134 @@ pub fn train(cfg: TfCfg, tc: &TrainCfg, train: &[Ex], val: &[Ex], seed: u64) -> 
     }
     m.p.w = best_w;
     TrainResult { model: m, best_val, steps }
+}
+
+/// Entrenamiento de un modelo de lenguaje causal con paralelismo de datos (hilos de std).
+/// Cada paso: `batch` ventanas aleatorias de `t` símbolos del texto; gradientes promediados.
+pub struct LmTrain {
+    pub lr: f64,
+    pub batch: usize,
+    pub steps: usize,
+    pub warmup: usize,
+    pub wd: f64,
+    pub threads: usize,
+    /// límite de tiempo de entrenamiento en segundos (0 = sin límite)
+    pub time_budget: f64,
+}
+
+/// `log(paso, loss_media, segundos, &modelo)` se llama tras cada paso (puede evaluar o copiar pesos).
+pub fn train_lm(m: &mut Transformer, text: &[usize], tc: &LmTrain, seed: u64, mut log: impl FnMut(usize, f64, f64, &Transformer)) -> (usize, f64) {
+    let t = m.cfg.max_len;
+    let mut rng = Rng::new(seed);
+    let start = std::time::Instant::now();
+    let mut done = 0;
+    for step in 1..=tc.steps {
+        let starts: Vec<usize> = (0..tc.batch).map(|_| rng.below(text.len() - t - 1)).collect();
+        let chunks: Vec<Vec<usize>> = starts.chunks(tc.batch.div_ceil(tc.threads)).map(|c| c.to_vec()).collect();
+        let model: &Transformer = m;
+        let results: Vec<(Params, f64)> = std::thread::scope(|sc| {
+            let hs: Vec<_> = chunks
+                .iter()
+                .map(|ch| {
+                    sc.spawn(move || {
+                        let mut g = model.p.zeros_like();
+                        let mut loss = 0.0;
+                        for &s0 in ch {
+                            loss += model.loss_grad_into(&text[s0..s0 + t], &text[s0 + 1..s0 + t + 1], &mut g);
+                        }
+                        (g, loss)
+                    })
+                })
+                .collect();
+            hs.into_iter().map(|h| h.join().unwrap()).collect()
+        });
+        m.p.zero_grad();
+        let mut loss = 0.0;
+        for (g, l) in &results {
+            loss += l;
+            for (dst, src) in m.p.g.iter_mut().zip(&g.g) {
+                for (a, b) in dst.v.iter_mut().zip(&src.v) {
+                    *a += b;
+                }
+            }
+        }
+        let lr = if step <= tc.warmup {
+            tc.lr * step as f64 / tc.warmup as f64
+        } else {
+            let pr = (step - tc.warmup) as f64 / (tc.steps - tc.warmup).max(1) as f64;
+            tc.lr * (0.1 + 0.9 * 0.5 * (1.0 + (std::f64::consts::PI * pr.min(1.0)).cos()))
+        };
+        m.p.adam_step(lr, 1.0 / tc.batch as f64, 1.0, tc.wd);
+        done = step;
+        let el = start.elapsed().as_secs_f64();
+        log(step, loss / tc.batch as f64, el, m);
+        if tc.time_budget > 0.0 && el >= tc.time_budget {
+            break;
+        }
+    }
+    (done, start.elapsed().as_secs_f64())
+}
+
+/// Bits por símbolo y exactitud del LM sobre `text[from..to]`: ventanas de longitud t con paso t/2;
+/// solo se puntúa la segunda mitad de cada ventana (cada predicción ve ≥ t/2 de contexto).
+pub fn lm_eval(m: &Transformer, text: &[usize], from: usize, to: usize, threads: usize) -> (f64, f64) {
+    let t = m.cfg.max_len;
+    let half = t / 2;
+    // primer bloque: posiciones [from, from+half) con el contexto anterior disponible
+    let mut starts = vec![];
+    let mut s0 = from.saturating_sub(half);
+    while s0 + t <= to {
+        starts.push(s0);
+        s0 += half;
+    }
+    let res = crate::par::par_map(&starts, threads, |&s| {
+        let ids = &text[s..s + t];
+        let lo = m.logits(ids);
+        let (mut bits, mut ok, mut n) = (0.0, 0usize, 0usize);
+        for i in half..t {
+            let pos = s + i + 1; // símbolo predicho
+            if pos < from || pos >= to {
+                continue;
+            }
+            let row = &lo.v[(i) * lo.c..(i + 1) * lo.c];
+            let mx = row.iter().cloned().fold(f64::NEG_INFINITY, f64::max);
+            let z: f64 = row.iter().map(|x| (x - mx).exp()).sum();
+            let y = text[pos];
+            bits -= ((row[y] - mx) - z.ln()) / std::f64::consts::LN_2;
+            let am = (0..row.len()).max_by(|a, b| row[*a].partial_cmp(&row[*b]).unwrap()).unwrap();
+            ok += (am == y) as usize;
+            n += 1;
+        }
+        (bits, ok, n)
+    });
+    let (b, o, n) = res.iter().fold((0.0, 0, 0), |a, r| (a.0 + r.0, a.1 + r.1, a.2 + r.2));
+    (b / n.max(1) as f64, o as f64 / n.max(1) as f64)
+}
+
+/// Genera `n` símbolos muestreando con temperatura.
+pub fn lm_sample(m: &Transformer, prompt: &[usize], n: usize, temp: f64, rng: &mut Rng) -> Vec<usize> {
+    let t = m.cfg.max_len;
+    let mut out = prompt.to_vec();
+    for _ in 0..n {
+        let s = out.len().saturating_sub(t);
+        let lo = m.logits(&out[s..]);
+        let last = lo.r - 1;
+        let row = &lo.v[last * lo.c..(last + 1) * lo.c];
+        let mx = row.iter().cloned().fold(f64::NEG_INFINITY, f64::max);
+        let w: Vec<f64> = row.iter().map(|x| ((x - mx) / temp).exp()).collect();
+        let z: f64 = w.iter().sum();
+        let mut u = rng.unit() * z;
+        let mut c = w.len() - 1;
+        for (i, x) in w.iter().enumerate() {
+            u -= x;
+            if u <= 0.0 {
+                c = i;
+                break;
+            }
+        }
+        out.push(c);
+    }
+    out
 }
 
 #[cfg(test)]

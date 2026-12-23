@@ -13,16 +13,31 @@ Reimplementación desde cero, **solo con `std`** (sin crates), de:
 
 Frente a un Transformer entrenado (3 semillas, selección solo por validación), la TRN-v5+H **gana en 8 de 22 casos, empata en 13 y pierde en 1**, y entrena entre 10³ y 10⁵ veces más rápido. Gana en memoria asociativa y con pocos datos. Las victorias en sort y en la suma modular vienen de hipótesis estructurales (ver PAPER §6).
 
+**Texto real (Tiny Shakespeare, PAPER §7).** La TRN-LM jerárquica sin neuronas obtiene **2,123 bpc en test** (2,139 con contadores de 4 bits). Ajustarla cuesta 8,6 s en 1 hilo. Los Transformers entrenados aquí en CPU durante 1–1,5 h con 16 hilos se quedan en 2,44 y 2,55 bpc. nanoGPT en GPU reporta ≈ 2,12 en el mismo tramo. La TRN-LM es honestamente un modelo de n-gramas con caché y mezcla bayesiana: competitivo a esta escala, pero no un sustituto de los Transformers a gran escala.
+
 ## Ejecutar
 
 ```bash
-cargo test --release                 # 27 tests: gradient-check, invertibilidad, controles negativos, splits disjuntos…
+cargo test --release                 # 30 tests: gradient-check, invertibilidad, controles negativos, splits disjuntos…
 cargo run --release --bin audit      # verifica numéricamente las afirmaciones de la teoría → results/AUDITORIA.md
 cargo run --release --bin bench      # benchmark completo (≈1-2 h con 16 hilos) → results/BENCH.md + bench_raw.csv
 cargo run --release --bin bench -- --quick            # 1 semilla, 1 tamaño (≈8 min)
 cargo run --release --bin bench -- --only senti,recall
 cargo run --release --bin bench -- --reuse results/bench_raw.csv   # reutiliza resultados ya calculados
 cargo run --release --example quant4  # entrenamiento con contadores de 4 bits
+```
+
+### Lenguaje real (Tiny Shakespeare)
+
+Los datos no se incluyen en el repositorio:
+
+```bash
+mkdir -p data && curl -L -o data/tinyshakespeare.txt \
+  https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt
+sha256sum data/tinyshakespeare.txt   # 86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed
+cargo run --release --bin lm -- --budget 4500 --d 128 --layers 4 --ctx 64   # TRN-LM vs Transformer → results/LM.md
+cargo run --release --example lmmix         # TRN-LM jerárquica (búsqueda de estructura por val)
+cargo run --release --example lmq           # ídem con contadores de 4 bits
 ```
 
 `TRN_THREADS=n` limita los hilos.
@@ -37,9 +52,13 @@ cargo run --release --example quant4  # entrenamiento con contadores de 4 bits
 | `src/sdr.rs` | SDR plano del paper (XOR/OR/AND/thinning) y SDR segmentado corregido (bind modular, bundle por mayoría) |
 | `src/trn.rs` | `Literal`, `Mem` (v3), `Proto` (v4), `GrooveModel` (v5, con contadores de 4 bits) y el codificador de rasgos |
 | `src/algebra.rs` | hipótesis estructurales: cristalización algebraica, puntero, orden cristalizado |
+| `src/lm.rs` | TRN-LM: memoria de contextos con claves SDR, Kneser-Ney (simple/modificado), sonda de inducción |
+| `src/lm2.rs` | TRN-LM jerárquica: cadenas de contextos (caracteres, palabras, línea, salto), inducción y mezcla bayesiana *fixed share* |
 | `src/tasks.rs` | XOR, copy, reverse, sort, sentimiento con negación y "pero", recall asociativo, suma modular |
 | `src/bin/audit.rs` | auditoría A1–A9 |
 | `src/bin/bench.rs` | protocolo de comparación |
+| `src/bin/lm.rs` | duelo en Tiny Shakespeare: TRN-LM vs Transformer causal (paralelismo de datos) |
+| `examples/lm*.rs` | TRN-LM jerárquica (`lmmix`), 4 bits (`lmq`), barridos (`lmtrn`) y diagnóstico por experto (`lmdiag`) |
 
 ## Protocolo de comparación
 

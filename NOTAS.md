@@ -104,3 +104,29 @@ Tabla completa en `results/BENCH.md` y discusión en `PAPER.md`. Exactitud en te
 - **Coste**: la TRN entrena entre 10³ y 10⁵ veces más rápido. Su memoria no siempre es menor en número de contadores, pero a 4 bits sí lo es en bytes.
 
 **Lectura honesta:** la TRN corregida es una memoria asociativa barata y excelente con pocos datos. No es un sustituto general de los Transformers. Las victorias en sort y en la suma modular vienen de hipótesis estructurales, no de memoria.
+
+---
+
+## 6. Lenguaje real: Tiny Shakespeare (añadido en v5.1)
+
+Detalle en `PAPER.md` §7. Test = último 10 % del texto, el mismo tramo que usa nanoGPT como validación.
+
+- **TRN-LM** = memoria de contextos (claves = SDRs ligados, que equivalen exactamente a una tabla de n-gramas) + Kneser-Ney + sonda de inducción (caché). Entrenar = contar.
+- **TRN-LM jerárquica** = expertos de caracteres(8), palabras y línea, más inducción {2, 4, 6, 10} con ventana de 4000. Se mezclan de forma bayesiana con *fixed share* por selector de contexto; los pesos son probabilidades posteriores, sin gradiente. La estructura se eligió por val entre 120.
+- **Resultados en test (bpc):**
+  - TRN jerárquica: 2,1231 (4 bits híbrido: 2,1390);
+  - TRN simple: 2,19–2,23;
+  - Transformer A (816 k parámetros, 4.022 s × 16 hilos): 2,4404;
+  - Transformer B (2,7 M parámetros, 5.403 s × 16 hilos): 2,5480;
+  - nanoGPT en GPU (referencia externa): ≈ 2,120.
+- **Curva de datos (test bpc, TRN jerárquica frente a Transformer A):**
+  - 10 %: 2,419 frente a 3,200;
+  - 30 %: 2,257 frente a 2,844;
+  - 100 %: 2,123 frente a 2,440.
+
+  La ventaja crece con menos datos.
+- **Errores encontrados y corregidos durante el experimento:**
+  - Los expertos "dormidos" (inducción sin coincidencia) ganaban peso de forma espuria en la mezcla. Se corrigió actualizándolos con la probabilidad de la mezcla; val pasó de 2,194 a 2,086.
+  - Congelar una instantánea de los pesos era frágil; ahora se congela su promedio temporal.
+  - El tramo de test es intrínsecamente más difícil para los n-gramas que val (caracteres(6): 2,232 en val y 2,419 en test). Se diagnosticó con `examples/lmdiag.rs`; no es un error.
+- **Lectura honesta:** es la familia clásica n-gramas + caché + mezcla de contextos (PPM, PAQ). Gana aquí porque el Transformer está limitado por el cómputo de una CPU. A gran escala no hay evidencia a su favor, y su memoria crece con los datos.

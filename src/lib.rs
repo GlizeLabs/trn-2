@@ -8,3 +8,5 @@ pub mod tasks;
 pub mod par;
 pub mod stats;
 pub mod algebra;
+pub mod lm;
+pub mod lm2;

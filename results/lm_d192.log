@@ -1,0 +1,99 @@
+# Lenguaje real: Tiny Shakespeare (caracteres)
+
+Generado por `cargo run --release --bin lm -- --budget 5400 --d 192 --layers 6 --ctx 128 --frac 1` con 16 hilos.
+
+Texto: 1115394 caracteres, vocabulario 65. Train usado = [0, 953661) (100 % del tramo de train), val = [953661, 1003854), test = [1003854, 1115394).
+
+## TRN-LM (sin neuronas)
+
+| orden | descuento | entrenamiento (s) | contextos guardados | val bpc (sin sonda) |
+|---|---|---|---|---|
+| 3 | KN | 1.9 | 12480 | 2.5338 |
+| 3 | KN modificado | 1.8 | 12480 | 2.5061 |
+| 4 | KN | 3.0 | 59863 | 2.3348 |
+| 4 | KN modificado | 3.0 | 59863 | 2.2956 |
+| 5 | KN | 4.6 | 189380 | 2.2988 |
+| 5 | KN modificado | 4.7 | 189380 | 2.2394 |
+| 6 | KN | 7.0 | 445159 | 2.3081 |
+| 6 | KN modificado | 6.9 | 445159 | 2.2324 |
+| 7 | KN | 9.7 | 843142 | 2.3242 |
+| 7 | KN modificado | 9.7 | 843142 | 2.2379 |
+| 8 | KN | 12.5 | 1379559 | 2.3325 |
+| 8 | KN modificado | 12.4 | 1379559 | 2.2419 |
+| 10 | KN | 19.7 | 2777930 | 2.3352 |
+| 10 | KN modificado | 19.6 | 2777930 | 2.2436 |
+
+Elegido por val: orden 6 (KN modificado), sonda de inducción λ=0.2, sufijo 3, ventana 4000 (val bpc 2.1206).
+**TRN-LM test: 2.1870 bpc, exactitud top-1 53.7 %**. Entrenamiento 6.9 s (1 hilo), inferencia 16 µs/carácter.
+
+## Transformer causal
+
+Configuración: d=192, 6 capas, 4 cabezas, contexto 128, 2714561 parámetros. AdamW lr 1e-3, batch 32, wd 0.1, warmup 200, coseno. Pasos planificados: 1716 (presupuesto 5400 s).
+
+| paso | tiempo (s) | loss train (nats) | val bpc |
+|---|---|---|---|
+| 143 | 452 | 2.730 | 3.6466 |
+| 286 | 903 | 2.290 | 3.1454 |
+| 429 | 1360 | 1.983 | 2.8441 |
+| 572 | 1826 | 1.799 | 2.7020 |
+| 715 | 2284 | 1.685 | 2.5715 |
+| 858 | 2740 | 1.609 | 2.5059 |
+| 1001 | 3192 | 1.546 | 2.4706 |
+| 1144 | 3645 | 1.502 | 2.4211 |
+| 1287 | 4098 | 1.472 | 2.3860 |
+| 1430 | 4551 | 1.443 | 2.3664 |
+| 1573 | 5004 | 1.427 | 2.3456 |
+| 1699 | 5403 | 1.409 | 2.3360 |
+
+**Transformer test: 2.5480 bpc, exactitud top-1 49.7 %**. Entrenamiento 5403 s con 16 hilos (1699 pasos), inferencia ≈ 6889 µs/carácter·hilo.
+
+## Resumen
+
+| modelo | test bpc | exactitud top-1 | entrenamiento |
+|---|---|---|---|
+| TRN-LM (sin neuronas) | 2.1870 | 53.7 % | 6.9 s · 1 hilo |
+| Transformer | 2.5480 | 49.7 % | 5403 s · 16 hilos |
+
+El Transformer NO alcanzó en val a la TRN-LM (val 2.1206) dentro del presupuesto.
+
+## Muestras (temperatura 0.8, mismo prompt)
+
+**TRN-LM**
+
+```
+ROMEO:
+I hope I not a man that seek ha' therifully. Will you would not us all the law and your empery, and might be made the crown?
+
+You many frantic finer consider reat,--
+
+SICINIUS:
+Hark it were stand you wilt self-place.
+
+LUCIO:
+Swear by him aid; 'fore stretch dream;
+Thy note,
+To be much deal, we change of a direct hear from me, by smothering granted to me that cannot, sir: I ne joy, were joy.
+
+LUCIO:
+```
+
+**Transformer**
+
+```
+ROMEO:
+I hear but happy the forth mine
+Armery would how and dry tempthing and the gentle
+Of do fest thou the come and he some
+Were thyse happed I thee them are man:
+That you that are in made as with a worst thou.
+
+QUEEN ELIZABETH:
+My lare no god for a firmity, by and some your sland.
+
+ISABELLA:
+One a man! could all honour be to hence;
+Best here thou to better the partication!
+
+BENVALE:
+Our what them, she
+```
