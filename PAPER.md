@@ -410,7 +410,63 @@ GLOUCESTER YORK ROMEO MENENIUS VINCENTIO CORIOLANUS …
 - La explicación probable es que el experto de caracteres(8) y la inducción ya capturan casi todo lo que aporta la identidad de las palabras anteriores, y la clase es una versión borrosa de esa información.
 - Se registra como **resultado negativo**: la generalización por resonancia funciona como representación (vecinos y clases), pero no mejora este modelo de lenguaje.
 
-### 7.9 Lectura honesta de §7
+### 7.9 Memoria: surcos compactos y olvido
+
+**Almacén compacto (sin pérdida).** Hasta v5.2 cada tabla de contextos era un `HashMap<u64, Vec<(símbolo, cuenta)>>`: unos 130 bytes por contexto y 350 MB de RAM. Ahora la memoria de surcos se **congela** tras contar:
+- Los contextos se reparten en 2^b cubos según los bits altos de la clave. Por cada contexto se guarda solo un resto de 32 bits, así que la huella efectiva es de b + 32 bits.
+- Los pares (símbolo, cuenta) se guardan en arrays planos, con la cuenta en 1 byte. Las cuentas ≥ 255 van en una lista aparte.
+- El conteo se hace ordenando eventos nivel a nivel, no con tablas hash. El pico de memoria es solo el de un nivel.
+
+Un test (`frozen_tables_equal_hashmap_reference`) comprueba que todas las cuentas coinciden con la implementación anterior.
+
+| | antes | ahora |
+|---|---|---|
+| memoria de surcos | ≈ 350 MB | **30,1 MB** (11,4 bytes por contexto) |
+| pico de RAM del proceso (`examples/lmmem.rs`) | 350 MB | **60 MB** |
+| test bpc | 2,1231 | **2,1231** (idéntico) |
+
+**Olvido (cambio de teoría).** Una memoria de surcos no tiene por qué guardarlo todo. Los surcos débiles, los contextos vistos menos de τ veces, se **olvidan enteros**:
+- se aplica a los niveles ≥ L de la cadena de caracteres y a los niveles ≥ 2 de la de palabras;
+- una consulta a un contexto olvidado cae al nivel inferior;
+- como se borra el contexto entero, KN sigue normalizado sin renormalizar nada.
+
+Los descuentos se calculan antes del olvido.
+
+Curva completa (`examples/lmprune.rs`, `results/lmprune.log`). Se muestran los 13 puntos; el punto elegido se escoge por val.
+
+| L | τ | contextos | memoria (MB) | val bpc | test bpc |
+|---|---|---|---|---|---|
+| sin olvido | — | 2.650.194 | 30,1 | 2,0861 | 2,1231 |
+| **7** | **2** | 863.568 | **12,2** | **2,0830** (mejor val) | **2,1288** |
+| 7 | 3 | 664.068 | 10,1 | 2,0870 | 2,1366 |
+| 5 | 2 | 623.561 | 9,8 | 2,0873 | 2,1341 |
+| 3 | 2 | 600.997 | 9,6 | 2,0913 | 2,1390 |
+| 5 | 3 | 360.948 | 7,0 | 2,0987 | 2,1492 |
+| 3 | 3 | 328.789 | 6,6 | 2,1080 | 2,1608 |
+| 5 | 5 | 219.109 | 5,2 | 2,1179 | 2,1758 |
+| 3 | 5 | 178.055 | 4,8 | 2,1341 | 2,1959 |
+| 5 | 10 | 144.603 | 4,1 | 2,1582 | 2,2209 |
+| 3 | 10 | 95.438 | **3,5** | 2,1781 | **2,2474** |
+
+(Las filas con L = 7 y τ = 5 o 10 están en el log.)
+
+**A igualdad de memoria:**
+
+| modelo | memoria | test bpc |
+|---|---|---|
+| TRN con olvido (L = 3, τ = 10) | 3,5 MB | **2,2474** |
+| Transformer A (816 k parámetros en f32) | 3,3 MB | 2,4404 |
+| TRN con olvido (L = 7, τ = 2) | 12,2 MB | **2,1288** |
+| Transformer GPU (10,8 M parámetros en f32) | 43 MB | 2,4821 |
+
+Con la misma memoria que el Transformer pequeño, o con una cuarta parte de la del grande, la TRN sigue ganando.
+
+**Lectura.**
+- Olvidar el 67 % de los contextos (L = 7, τ = 2) apenas cuesta en test: +0,006 bpc. En val incluso mejora (−0,003), un efecto de regularización.
+- Los contextos vistos una vez en los órdenes 7–8 son casi todos ruido.
+- La regla de umbral es la más simple posible. Una poda por coste de información (Stolcke, KL relativa) debería dar una curva mejor; está pendiente.
+
+### 7.10 Lectura honesta de §7
 
 - **Qué es la TRN-LM.** Sin eufemismos, es la familia clásica de modelos de n-gramas con suavizado Kneser-Ney, caché y mezcla de contextos, como en PPM, CTW o PAQ: técnicas conocidas desde los años 80 y 90. La aportación TRN es la formulación: claves como SDRs ligados, inducción como unbinding y todo como conteo, sin gradiente. **Demuestra que una TRN sin neuronas es un modelo de lenguaje competitivo a esta escala. No demuestra un mecanismo nuevo.**
 - **El Transformer no está limitado por el cómputo, sino por los datos** (corregido en v5.2; v5.1 decía lo contrario).
@@ -423,7 +479,7 @@ GLOUCESTER YORK ROMEO MENENIUS VINCENTIO CORIOLANUS …
   - probó 120 estructuras frente a 2 configuraciones del Transformer.
 
   En todos los casos la selección se hizo solo por val y test se evaluó una vez.
-- **Memoria.** La TRN jerárquica guarda 3,53 M de cuentas: 14,1 MB a 32 bits o 1,8 MB a 4 bits, **más las claves de contexto, que no están contadas**. El Transformer A ocupa 816 k parámetros (3,3 MB en f32). La TRN **no** es más compacta.
+- **Memoria** (corregido en §7.9). Con el almacén compacto, la TRN jerárquica ocupa 30,1 MB, contando claves, cuentas e índices. Con olvido ocupa 12,2 MB por 2,129 bpc, o 3,5 MB por 2,247. El Transformer A ocupa 3,3 MB (2,440) y el de GPU 43 MB (2,482). Todavía falta la prueba de escala: con más datos la memoria de una TRN crece, y la de un Transformer no.
 - **Mediciones de tiempo.** Algunas corridas de la TRN se ejecutaron en paralelo con las del Transformer, con prioridad baja, así que los tiempos son aproximados. Ninguna métrica de calidad depende de ellos.
 
 ---
@@ -431,7 +487,7 @@ GLOUCESTER YORK ROMEO MENENIUS VINCENTIO CORIOLANUS …
 ## 8. Reproducibilidad
 
 ```bash
-cargo test --release                       # 31 tests (gradient-check, invertibilidad, controles negativos…)
+cargo test --release                       # 32 tests (gradient-check, invertibilidad, controles negativos…)
 cargo run --release --bin audit            # auditoría de la teoría → results/AUDITORIA.md
 cargo run --release --bin bench            # benchmark completo → results/BENCH.md, bench_raw.csv
 cargo run --release --example quant4       # entrenamiento con contadores de 4 bits
@@ -445,6 +501,8 @@ cargo run --release --example lmtrn              # barrido orden × KN × bits d
 cargo run --release --example lmsim              # §7.8: clases por resonancia de SDRs vs control aleatorio (≈ 6 min)
 cargo run --release --example simdiag            # §7.8: vecinos por coseno exacto vs resonancia
 cargo run --release --example lmnano             # §7.7: TRN con los datos de entrenamiento de nanoGPT
+cargo run --release --example lmmem              # §7.9: contextos, bytes y pico de RAM (con /usr/bin/time -v)
+cargo run --release --example lmprune            # §7.9: curva memoria-bpc del olvido de surcos
 # §7.7: Transformer en GPU (requiere PyTorch con CUDA; no es parte del código Rust)
 python baselines/gpt_torch.py --budget 7200 --iters 5000                       # protocolo de este trabajo
 python baselines/gpt_torch.py --budget 7200 --iters 5000 --nanogpt-protocol \

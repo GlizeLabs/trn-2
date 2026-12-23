@@ -21,12 +21,14 @@ Frente a un Transformer entrenado (3 semillas, selección solo por validación),
 
 Al Transformer no le falta cómputo: le faltan datos, porque sobreajusta.
 
+**Memoria.** Con surcos compactos, la TRN ocupa 30 MB (antes 350) con resultados idénticos. Con olvido de surcos débiles, 12 MB dan 2,129 bpc y 3,5 MB dan 2,247. Con la misma memoria que el Transformer pequeño (3,3 MB, 2,440), la TRN sigue ganando.
+
 La TRN-LM es honestamente un modelo de n-gramas con caché y mezcla bayesiana: competitivo a esta escala, pero no un sustituto de los Transformers a gran escala. La generalización por similitud de SDRs (PAPER §7.8) da clases de palabras con sentido, pero no mejora el modelo: es un resultado negativo.
 
 ## Ejecutar
 
 ```bash
-cargo test --release                 # 31 tests: gradient-check, invertibilidad, controles negativos, splits disjuntos…
+cargo test --release                 # 32 tests: gradient-check, invertibilidad, controles negativos, splits disjuntos…
 cargo run --release --bin audit      # verifica numéricamente las afirmaciones de la teoría → results/AUDITORIA.md
 cargo run --release --bin bench      # benchmark completo (≈1-2 h con 16 hilos) → results/BENCH.md + bench_raw.csv
 cargo run --release --bin bench -- --quick            # 1 semilla, 1 tamaño (≈8 min)
@@ -48,6 +50,7 @@ cargo run --release --example lmmix         # TRN-LM jerárquica (búsqueda de e
 cargo run --release --example lmq           # ídem con contadores de 4 bits
 cargo run --release --example lmsim         # clases por resonancia de SDRs vs control aleatorio
 cargo run --release --example lmnano        # TRN con los datos de entrenamiento de nanoGPT
+cargo run --release --example lmprune       # curva memoria-bpc del olvido de surcos
 python baselines/gpt_torch.py               # Transformer en GPU (PyTorch + CUDA) → results/LM_gpu.md
 ```
 

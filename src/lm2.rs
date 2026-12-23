@@ -14,27 +14,112 @@
 //! por SELECTOR de contexto (clase del último carácter × si el contexto largo de caracteres se vio).
 //! Sin gradientes: los pesos son probabilidades posteriores.
 use crate::rng::hash64;
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 use std::sync::Arc;
 
 /// Palabra (hash) → clase.
 pub type ClassMap = Arc<HashMap<u64, u32>>;
 
+/// Tabla de surcos CONGELADA y compacta (solo lectura tras el conteo).
+/// Los contextos se agrupan en 2^b cubos por los b bits altos de la clave; dentro de cada cubo se guarda
+/// solo el resto de 32 bits (huella efectiva de b+32 bits: una colisión espuria es ≈ n/2^(b+32) por consulta).
+/// Los pares (símbolo, cuenta) van en arrays planos; la cuenta ocupa 1 byte, y las ≥ 255 van a una
+/// lista aparte (sin pérdida).
 #[derive(Clone, Default, Debug)]
-struct Counts {
-    next: Vec<(u8, u32)>,
-    total: u32,
+struct Frozen {
+    b: u32,
+    bucket: Vec<u32>,
+    fp: Vec<u32>,
+    off: Vec<u32>,
+    sym: Vec<u8>,
+    cnt: Vec<u8>,
+    big: Vec<(u32, u32)>,
 }
-impl Counts {
-    fn add(&mut self, c: u8) {
-        self.total += 1;
-        for e in self.next.iter_mut() {
-            if e.0 == c {
-                e.1 += 1;
-                return;
+
+impl Frozen {
+    fn bucket_of(&self, key: u64) -> usize {
+        if self.b == 0 { 0 } else { (key >> (64 - self.b)) as usize }
+    }
+    /// `pairs` = (clave, símbolo, cuenta) ordenado por (clave, símbolo) y sin duplicados.
+    fn build(pairs: &[(u64, u8, u32)]) -> Self {
+        let n_ctx = pairs.iter().enumerate().filter(|&(i, p)| i == 0 || pairs[i - 1].0 != p.0).count();
+        // ≈ 4 contextos por cubo
+        let b = if n_ctx < 16 { 0 } else { (63 - (n_ctx as u64).leading_zeros()).saturating_sub(2).min(32) };
+        let mut f = Frozen { b, ..Default::default() };
+        let nb = 1usize << b;
+        let mut per = vec![0u32; nb];
+        f.fp.reserve(n_ctx);
+        f.off.reserve(n_ctx + 1);
+        f.sym.reserve(pairs.len());
+        f.cnt.reserve(pairs.len());
+        for (i, &(k, c, v)) in pairs.iter().enumerate() {
+            if i == 0 || pairs[i - 1].0 != k {
+                f.fp.push(k as u32);
+                f.off.push(f.sym.len() as u32);
+                per[f.bucket_of(k)] += 1;
+            }
+            if v >= 255 {
+                f.big.push((f.sym.len() as u32, v));
+            }
+            f.sym.push(c);
+            f.cnt.push(v.min(255) as u8);
+        }
+        f.off.push(f.sym.len() as u32);
+        f.bucket = Vec::with_capacity(nb + 1);
+        let mut acc = 0u32;
+        for x in per {
+            f.bucket.push(acc);
+            acc += x;
+        }
+        f.bucket.push(acc);
+        f
+    }
+    /// Rango de pares del contexto `key`, si está guardado.
+    fn get(&self, key: u64) -> Option<std::ops::Range<usize>> {
+        let bi = self.bucket_of(key);
+        let lo = *self.bucket.get(bi)? as usize;
+        let hi = self.bucket[bi + 1] as usize;
+        let r = key as u32;
+        (lo..hi).find(|&i| self.fp[i] == r).map(|i| self.off[i] as usize..self.off[i + 1] as usize)
+    }
+    fn count(&self, i: usize) -> u32 {
+        let c = self.cnt[i];
+        if c < 255 { c as u32 } else { self.big[self.big.binary_search_by_key(&(i as u32), |x| x.0).unwrap()].1 }
+    }
+    fn n_contexts(&self) -> usize {
+        self.fp.len()
+    }
+    /// Olvido: conserva solo los contextos `i` con `keep(i, total)`; las consultas a los olvidados
+    /// caen al nivel inferior de la cadena (borrar un contexto ENTERO mantiene KN normalizado).
+    fn retain(&mut self, mut keep: impl FnMut(usize, u32) -> bool) {
+        let mut out = Frozen { b: self.b, ..Default::default() };
+        let nb = self.bucket.len() - 1;
+        for bi in 0..nb {
+            out.bucket.push(out.fp.len() as u32);
+            for i in self.bucket[bi] as usize..self.bucket[bi + 1] as usize {
+                let (lo, hi) = (self.off[i] as usize, self.off[i + 1] as usize);
+                let tot: u32 = (lo..hi).map(|x| self.count(x)).sum();
+                if !keep(i, tot) {
+                    continue;
+                }
+                out.fp.push(self.fp[i]);
+                out.off.push(out.sym.len() as u32);
+                for x in lo..hi {
+                    let v = self.count(x);
+                    if v >= 255 {
+                        out.big.push((out.sym.len() as u32, v));
+                    }
+                    out.sym.push(self.sym[x]);
+                    out.cnt.push(self.cnt[x]);
+                }
             }
         }
-        self.next.push((c, 1));
+        out.bucket.push(out.fp.len() as u32);
+        out.off.push(out.sym.len() as u32);
+        *self = out;
+    }
+    fn bytes(&self) -> usize {
+        4 * (self.bucket.len() + self.fp.len() + self.off.len()) + self.sym.len() + self.cnt.len() + 8 * self.big.len()
     }
 }
 
@@ -169,11 +254,12 @@ pub fn contexts(ch: Chain, text: &[u8], t: usize, alpha: &[u8], cls: Option<&Has
 }
 
 /// Memoria de una cadena con KN modificado interpolado.
+#[derive(Clone)]
 pub struct ChainLm {
     pub ch: Chain,
     pub vocab: usize,
     pub classes: Option<ClassMap>,
-    tables: Vec<HashMap<u64, Counts>>,
+    tables: Vec<Frozen>,
     disc3: Vec<[f64; 3]>,
 }
 
@@ -183,7 +269,21 @@ impl ChainLm {
     }
     /// nº de pares (contexto, símbolo) almacenados
     pub fn n_entries(&self) -> usize {
-        self.tables.iter().map(|t| t.values().map(|c| c.next.len()).sum::<usize>()).sum()
+        self.tables.iter().map(|t| t.sym.len()).sum()
+    }
+    /// nº de contextos distintos almacenados (claves)
+    pub fn n_contexts(&self) -> usize {
+        self.tables.iter().map(|t| t.n_contexts()).sum()
+    }
+    /// Olvido por umbral: en los niveles ≥ `from_level`, borra los contextos vistos menos de `min_total` veces.
+    pub fn prune_min_total(&mut self, from_level: usize, min_total: u32) {
+        for t in self.tables.iter_mut().skip(from_level) {
+            t.retain(|_, tot| tot >= min_total);
+        }
+    }
+    /// Bytes que ocupa la memoria de surcos (estructuras compactas, sin contar el texto).
+    pub fn bytes(&self) -> usize {
+        self.tables.iter().map(|t| t.bytes()).sum()
     }
     pub fn fit(ch: Chain, text: &[u8], alpha: &[u8], vocab: usize) -> Self {
         Self::fit_q(ch, text, alpha, vocab, crate::trn::Quant::Exact)
@@ -204,44 +304,52 @@ impl ChainLm {
             Chain::Skip => 4,
         };
         let top = levels - 1;
-        let mut tables: Vec<HashMap<u64, Counts>> = (0..levels).map(|_| HashMap::new()).collect();
-        let mut seen: HashSet<(u64, u8)> = HashSet::new();
-        for t in 0..text.len() {
-            let c = text[t];
-            let ks = contexts(ch, text, t, alpha, classes.as_deref());
-            // nivel superior disponible: cuentas crudas solo si es el nivel máximo de la cadena
-            let last = ks.len() - 1;
-            if last == top {
-                tables[top].entry(ks[top]).or_default().add(c);
-            }
-            // niveles inferiores: cuentas de continuación (nº de contextos distintos del nivel superior)
-            for j in 0..last.min(top) {
-                if seen.insert((ks[j + 1], c)) {
-                    tables[j].entry(ks[j]).or_default().add(c);
-                }
-            }
-        }
-        if q != crate::trn::Quant::Exact {
-            let mut rng = crate::rng::Rng::new(0xB17);
-            for t in tables.iter_mut() {
-                for cnt in t.values_mut() {
-                    let mut tot = 0;
-                    for e in cnt.next.iter_mut() {
-                        e.1 = crate::lm::quantize_count(e.1, q, &mut rng).max(1);
-                        tot += e.1;
-                    }
-                    cnt.total = tot;
-                }
-            }
-        }
+        let cls = classes.as_deref();
+        // Conteo por ordenación, un nivel cada vez (pico de memoria ≈ los eventos de un solo nivel).
+        //  · nivel superior: cuentas crudas de (contexto, símbolo);
+        //  · niveles inferiores: cuentas de continuación = nº de contextos distintos del nivel j+1
+        //    seguidos de ese símbolo (los contextos son anidados: el nivel j es función del j+1).
+        let mut rng = crate::rng::Rng::new(0xB17);
+        let mut tables = Vec::with_capacity(levels);
         let mut disc3 = vec![[0.5, 1.0, 1.5]; levels];
-        for (j, t) in tables.iter().enumerate() {
-            let mut nn = [0f64; 5];
-            for cnt in t.values() {
-                for &(_, v) in &cnt.next {
-                    if (v as usize) < 5 {
-                        nn[v as usize] += 1.0;
+        for j in 0..levels {
+            let mut ev: Vec<(u64, u8)> = Vec::new();
+            if j == top {
+                for t in 0..text.len() {
+                    let ks = contexts(ch, text, t, alpha, cls);
+                    if ks.len() - 1 == top {
+                        ev.push((ks[top], text[t]));
                     }
+                }
+            } else {
+                let mut tri: Vec<(u64, u8, u64)> = Vec::new();
+                for t in 0..text.len() {
+                    let ks = contexts(ch, text, t, alpha, cls);
+                    if j < (ks.len() - 1).min(top) {
+                        tri.push((ks[j + 1], text[t], ks[j]));
+                    }
+                }
+                tri.sort_unstable();
+                tri.dedup_by_key(|x| (x.0, x.1));
+                ev = tri.into_iter().map(|x| (x.2, x.1)).collect();
+            }
+            ev.sort_unstable();
+            let mut pairs: Vec<(u64, u8, u32)> = Vec::new();
+            for (k, c) in ev {
+                match pairs.last_mut() {
+                    Some(l) if l.0 == k && l.1 == c => l.2 += 1,
+                    _ => pairs.push((k, c, 1)),
+                }
+            }
+            if q != crate::trn::Quant::Exact {
+                for p in pairs.iter_mut() {
+                    p.2 = crate::lm::quantize_count(p.2, q, &mut rng).max(1);
+                }
+            }
+            let mut nn = [0f64; 5];
+            for p in &pairs {
+                if (p.2 as usize) < 5 {
+                    nn[p.2 as usize] += 1.0;
                 }
             }
             if nn[1] > 0.0 && nn[2] > 0.0 {
@@ -251,6 +359,7 @@ impl ChainLm {
                 let d3 = if nn[3] > 0.0 { 3.0 - 4.0 * y * nn[4] / nn[3] } else { 1.5 };
                 disc3[j] = [d1.clamp(0.05, 0.99), d2.clamp(0.05, 1.99), d3.clamp(0.05, 2.99)];
             }
+            tables.push(Frozen::build(&pairs));
         }
         ChainLm { ch, vocab, classes, tables, disc3 }
     }
@@ -262,20 +371,23 @@ impl ChainLm {
         let ks = contexts(self.ch, text, t, alpha, self.classes.as_deref());
         let mut top_hit = false;
         for (j, k) in ks.iter().enumerate().take(self.tables.len()) {
-            let Some(cnt) = self.tables[j].get(k) else { continue };
-            if cnt.total == 0 {
+            let tb = &self.tables[j];
+            let Some(r) = tb.get(*k) else { continue };
+            let tot: u32 = r.clone().map(|i| tb.count(i)).sum();
+            if tot == 0 {
                 continue;
             }
             if j + 1 == ks.len() && j >= 2 {
                 top_hit = true;
             }
-            let tot = cnt.total as f64;
+            let tot = tot as f64;
             let d = &self.disc3[j];
             let df = |kk: u32| d[(kk.min(3) - 1) as usize].min(kk as f64);
-            let gamma: f64 = cnt.next.iter().map(|&(_, kk)| df(kk)).sum::<f64>() / tot;
+            let gamma: f64 = r.clone().map(|i| df(tb.count(i))).sum::<f64>() / tot;
             let mut q: Vec<f64> = p.iter().map(|x| gamma * x).collect();
-            for &(c, kk) in &cnt.next {
-                q[c as usize] += (kk as f64 - df(kk)) / tot;
+            for i in r {
+                let kk = tb.count(i);
+                q[tb.sym[i] as usize] += (kk as f64 - df(kk)) / tot;
             }
             p = q;
         }
@@ -454,6 +566,64 @@ impl Mixture {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::collections::HashSet;
+
+    /// Conteo de referencia (la implementación original con HashMap): nivel → contexto → símbolo → cuenta.
+    fn reference(ch: Chain, text: &[u8], alpha: &[u8], levels: usize) -> Vec<HashMap<u64, HashMap<u8, u32>>> {
+        let top = levels - 1;
+        let mut tables: Vec<HashMap<u64, HashMap<u8, u32>>> = (0..levels).map(|_| HashMap::new()).collect();
+        let mut seen: HashSet<(u64, u8)> = HashSet::new();
+        for t in 0..text.len() {
+            let c = text[t];
+            let ks = contexts(ch, text, t, alpha, None);
+            let last = ks.len() - 1;
+            if last == top {
+                *tables[top].entry(ks[top]).or_default().entry(c).or_default() += 1;
+            }
+            for j in 0..last.min(top) {
+                if seen.insert((ks[j + 1], c)) {
+                    *tables[j].entry(ks[j]).or_default().entry(c).or_default() += 1;
+                }
+            }
+        }
+        tables
+    }
+
+    #[test]
+    fn frozen_tables_equal_hashmap_reference() {
+        // texto con repeticiones (cuentas grandes, > 255) y partes aleatorias (muchos contextos únicos)
+        let mut rng = crate::rng::Rng::new(5);
+        let mut s = "the king and the queen, the king's men.\n".repeat(400);
+        for _ in 0..20000 {
+            s.push(b"abcdefgh ij\n,."[(rng.next_u64() % 14) as usize] as char);
+        }
+        let mut alpha: Vec<u8> = s.bytes().collect();
+        alpha.sort_unstable();
+        alpha.dedup();
+        let mut idx = [0u8; 256];
+        for (i, &c) in alpha.iter().enumerate() {
+            idx[c as usize] = i as u8;
+        }
+        let text: Vec<u8> = s.bytes().map(|c| idx[c as usize]).collect();
+        for ch in [Chain::Chars(6), Chain::Words, Chain::Line, Chain::Skip] {
+            let m = ChainLm::fit(ch, &text, &alpha, alpha.len());
+            let r = reference(ch, &text, &alpha, m.levels());
+            let mut big = 0;
+            for (j, rt) in r.iter().enumerate() {
+                let tb = &m.tables[j];
+                assert_eq!(tb.n_contexts(), rt.len(), "{ch:?} nivel {j}");
+                for (&k, cs) in rt {
+                    let rg = tb.get(k).expect("contexto perdido");
+                    let got: HashMap<u8, u32> = rg.map(|i| (tb.sym[i], tb.count(i))).collect();
+                    assert_eq!(&got, cs, "{ch:?} nivel {j}");
+                    big += cs.values().filter(|&&v| v >= 255).count();
+                }
+            }
+            if ch == Chain::Chars(6) {
+                assert!(big > 0, "el test debe cubrir cuentas ≥ 255");
+            }
+        }
+    }
 
     #[test]
     fn mixture_is_normalized_and_learns() {
