@@ -6,6 +6,8 @@
 //!   * palabras:   prefijo de la palabra actual → + palabra anterior → + las dos anteriores
 //!   * línea:      columna (agrupada) → + último carácter → + dos últimos
 //!   * salto:      c_{t-2} → c_{t-3}c_{t-2} → c_{t-4}c_{t-3}c_{t-2}  (ignora c_{t-1})
+//!   * clases:     prefijo → + clase(palabra anterior) → + clase de las dos anteriores, con clases
+//!                 cristalizadas por resonancia de SDRs distribucionales (ver `sim.rs`)
 //!   * inducción:  qué siguió al sufijo actual (m = 2, 4, 6, 10) en el texto reciente
 //! Las claves de contexto son SDRs segmentados ligados (⊛) y permutados (ρ), direccionados por hash.
 //! Mezcla: bayesiana con "fixed share" (w_i ← w_i·p_i(x), luego (1−α)w + α/N), con un juego de pesos
@@ -13,6 +15,10 @@
 //! Sin gradientes: los pesos son probabilidades posteriores.
 use crate::rng::hash64;
 use std::collections::{HashMap, HashSet};
+use std::sync::Arc;
+
+/// Palabra (hash) → clase.
+pub type ClassMap = Arc<HashMap<u64, u32>>;
 
 #[derive(Clone, Default, Debug)]
 struct Counts {
@@ -39,6 +45,8 @@ pub enum Chain {
     Words,
     Line,
     Skip,
+    /// palabras anteriores sustituidas por su clase (requiere `ClassMap`)
+    Classes,
 }
 
 /// Clave de un contexto: hash de los segmentos de un SDR ligado (equivalente a hashear la tupla).
@@ -70,12 +78,13 @@ fn is_letter(c: u8, alpha: &[u8]) -> bool {
 
 /// Contextos (de general a específico) de la cadena `ch` para predecir text[t] a partir de text[..t].
 /// Nivel 0 es siempre el contexto vacío de la cadena.
-pub fn contexts(ch: Chain, text: &[u8], t: usize, alpha: &[u8]) -> Vec<u64> {
+pub fn contexts(ch: Chain, text: &[u8], t: usize, alpha: &[u8], cls: Option<&HashMap<u64, u32>>) -> Vec<u64> {
     let tag = match ch {
         Chain::Chars(_) => 1,
         Chain::Words => 2,
         Chain::Line => 3,
         Chain::Skip => 4,
+        Chain::Classes => 5,
     } << 56;
     let mut out = vec![key_of(tag, &[])];
     match ch {
@@ -85,7 +94,7 @@ pub fn contexts(ch: Chain, text: &[u8], t: usize, alpha: &[u8]) -> Vec<u64> {
                 out.push(key_of(tag | n as u64, &parts));
             }
         }
-        Chain::Words => {
+        Chain::Words | Chain::Classes => {
             // prefijo de la palabra actual (posible vacío)
             let mut i = t;
             while i > 0 && is_letter(text[i - 1], alpha) {
@@ -107,7 +116,12 @@ pub fn contexts(ch: Chain, text: &[u8], t: usize, alpha: &[u8]) -> Vec<u64> {
                     j -= 1;
                 }
                 if e > j {
-                    words.push(hash64(text[j..e].iter().fold(11u64, |h, &c| hash64(h ^ c as u64))));
+                    let h = crate::sim::word_hash(&text[j..e]);
+                    words.push(match (ch, cls) {
+                        // palabra desconocida para el mapa de clases → clase especial
+                        (Chain::Classes, Some(m)) => m.get(&h).map_or(u64::MAX, |&k| k as u64),
+                        _ => h,
+                    });
                 } else {
                     break;
                 }
@@ -158,6 +172,7 @@ pub fn contexts(ch: Chain, text: &[u8], t: usize, alpha: &[u8]) -> Vec<u64> {
 pub struct ChainLm {
     pub ch: Chain,
     pub vocab: usize,
+    pub classes: Option<ClassMap>,
     tables: Vec<HashMap<u64, Counts>>,
     disc3: Vec<[f64; 3]>,
 }
@@ -175,9 +190,17 @@ impl ChainLm {
     }
     /// Igual que `fit`, con cuentas almacenadas en un contador de pocos bits (simulado evento a evento).
     pub fn fit_q(ch: Chain, text: &[u8], alpha: &[u8], vocab: usize, q: crate::trn::Quant) -> Self {
+        Self::fit_full(ch, text, alpha, vocab, q, None)
+    }
+    /// Cadena de clases: contextos con las palabras anteriores sustituidas por su clase.
+    pub fn fit_classes(text: &[u8], alpha: &[u8], vocab: usize, classes: ClassMap) -> Self {
+        Self::fit_full(Chain::Classes, text, alpha, vocab, crate::trn::Quant::Exact, Some(classes))
+    }
+    pub fn fit_full(ch: Chain, text: &[u8], alpha: &[u8], vocab: usize, q: crate::trn::Quant, classes: Option<ClassMap>) -> Self {
+        assert_eq!(ch == Chain::Classes, classes.is_some(), "Chain::Classes necesita un mapa de clases");
         let levels = match ch {
             Chain::Chars(k) => k + 1,
-            Chain::Words | Chain::Line => 4,
+            Chain::Words | Chain::Line | Chain::Classes => 4,
             Chain::Skip => 4,
         };
         let top = levels - 1;
@@ -185,7 +208,7 @@ impl ChainLm {
         let mut seen: HashSet<(u64, u8)> = HashSet::new();
         for t in 0..text.len() {
             let c = text[t];
-            let ks = contexts(ch, text, t, alpha);
+            let ks = contexts(ch, text, t, alpha, classes.as_deref());
             // nivel superior disponible: cuentas crudas solo si es el nivel máximo de la cadena
             let last = ks.len() - 1;
             if last == top {
@@ -229,14 +252,14 @@ impl ChainLm {
                 disc3[j] = [d1.clamp(0.05, 0.99), d2.clamp(0.05, 1.99), d3.clamp(0.05, 2.99)];
             }
         }
-        ChainLm { ch, vocab, tables, disc3 }
+        ChainLm { ch, vocab, classes, tables, disc3 }
     }
 
     /// P(· | contexto) y si el nivel más específico se encontró. Suma 1.
     pub fn dist(&self, text: &[u8], t: usize, alpha: &[u8]) -> (Vec<f64>, bool) {
         let v = self.vocab;
         let mut p = vec![1.0 / v as f64; v];
-        let ks = contexts(self.ch, text, t, alpha);
+        let ks = contexts(self.ch, text, t, alpha, self.classes.as_deref());
         let mut top_hit = false;
         for (j, k) in ks.iter().enumerate().take(self.tables.len()) {
             let Some(cnt) = self.tables[j].get(k) else { continue };

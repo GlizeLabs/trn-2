@@ -1,0 +1,2 @@
+memorias [0,85.5%): val 2.0861 | TEST 2.1231 bpc, exactitud 57.5%
+memorias [0,90%) (train de nanoGPT), mismos pesos: TEST 2.0302 bpc, exactitud 58.7%

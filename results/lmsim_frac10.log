@@ -1,0 +1,62 @@
+frac=0.1 train=[0,95366) val=[953661,1003854) test=[1003854,1115394)
+SDRs PPMI+MinHash (cuenta ≥ 3): 878 palabras, 0.4s (W=1024, L=256)
+SDRs PPMI+MinHash (cuenta ≥ 1): 3367 palabras, 0.7s (W=1024, L=256)
+SDRs √c·PPMI+MinHash (cuenta ≥ 3): 878 palabras, 0.4s (W=1024, L=256)
+SDRs √c·PPMI+argmax (cuenta ≥ 3): 878 palabras, 0.4s (W=1024, L=4)
+
+Vecinos más resonantes (PPMI+MinHash, cuenta ≥ 3):
+    love: hate(82) inform(81) bring(76) fought(76) power(75) voices(74)
+    thou: should(64) thus(64) little(63) they(61) go(60) speak(56)
+    good: noble(82) worthy(70) no(69) friends(68) voices(66) my(63)
+   death: rock(87) consul(83) country(83) serve(81) folly(77) Caius(75)
+   sweet: Noble(126) fellow(117) people's(111) honour'd(110) citizens(102) grave(100)
+      go: tell(117) come(110) follow(99) try(97) speak(92) give(92)
+      my: a(77) their(77) your(73) no(71) his(68) good(63)
+   blood: country(116) state(108) corn(107) masters(106) nature(105) citizens(103)
+
+base ajustada en 0.4s
+val base: 2.4866
+
+| SDR | clases | val (clases cristalizadas) | val (control aleatorio) | Δ real | Δ aleatorio |
+|---|---|---|---|---|---|
+| PPMI+MinHash, cuenta ≥ 3 | 16 | 2.4877 | 2.4899 | +0.0011 | +0.0032 |   (cristalización 0.1s)
+| PPMI+MinHash, cuenta ≥ 3 | 64 | 2.4884 | 2.4890 | +0.0018 | +0.0024 |   (cristalización 0.2s)
+| PPMI+MinHash, cuenta ≥ 3 | 256 | 2.4866 | 2.4890 | +0.0000 | +0.0024 |   (cristalización 0.4s)
+| PPMI+MinHash, cuenta ≥ 3 | 1024 | 2.4885 | 2.4883 | +0.0019 | +0.0017 |   (cristalización 0.6s)
+| PPMI+MinHash, cuenta ≥ 1 | 16 | 2.4901 | 2.4908 | +0.0035 | +0.0042 |   (cristalización 0.4s)
+| PPMI+MinHash, cuenta ≥ 1 | 64 | 2.4879 | 2.4900 | +0.0013 | +0.0034 |   (cristalización 0.8s)
+| PPMI+MinHash, cuenta ≥ 1 | 256 | 2.4879 | 2.4895 | +0.0013 | +0.0029 |   (cristalización 2.4s)
+| PPMI+MinHash, cuenta ≥ 1 | 1024 | 2.4886 | 2.4890 | +0.0020 | +0.0024 |   (cristalización 5.4s)
+| √c·PPMI+MinHash, cuenta ≥ 3 | 16 | 2.4853 | 2.4893 | -0.0013 | +0.0027 |   (cristalización 0.1s)
+| √c·PPMI+MinHash, cuenta ≥ 3 | 64 | 2.4867 | 2.4890 | +0.0001 | +0.0024 |   (cristalización 0.2s)
+| √c·PPMI+MinHash, cuenta ≥ 3 | 256 | 2.4872 | 2.4889 | +0.0006 | +0.0023 |   (cristalización 0.5s)
+| √c·PPMI+MinHash, cuenta ≥ 3 | 1024 | 2.4885 | 2.4883 | +0.0019 | +0.0017 |   (cristalización 0.6s)
+| √c·PPMI+argmax, cuenta ≥ 3 | 16 | 2.4877 | 2.4895 | +0.0011 | +0.0029 |   (cristalización 0.1s)
+| √c·PPMI+argmax, cuenta ≥ 3 | 64 | 2.4876 | 2.4892 | +0.0010 | +0.0026 |   (cristalización 0.1s)
+| √c·PPMI+argmax, cuenta ≥ 3 | 256 | 2.4871 | 2.4887 | +0.0005 | +0.0021 |   (cristalización 0.3s)
+| √c·PPMI+argmax, cuenta ≥ 3 | 1024 | 2.4885 | 2.4883 | +0.0019 | +0.0017 |   (cristalización 0.3s)
+dos granularidades 16+64 (√c·PPMI+MinHash, cuenta ≥ 3): val 2.4872 (+0.0006)
+dos granularidades 16+256 (√c·PPMI+MinHash, cuenta ≥ 3): val 2.4869 (+0.0003)
+dos granularidades 16+1024 (√c·PPMI+MinHash, cuenta ≥ 3): val 2.4879 (+0.0013)
+
+## TEST (pesos de mezcla congelados)
+base:                                  val 2.4866 | TEST 2.4625 bpc, exactitud 53.2%
+base + clases 16, √c·PPMI+MinHash, cuenta ≥ 3 (cristalizadas): val 2.4853 | TEST 2.4669 bpc, exactitud 53.3%
+base + clases 16, √c·PPMI+MinHash, cuenta ≥ 3 (ALEATORIAS):    val 2.4893 | TEST 2.4693 bpc, exactitud 53.2%
+Δ test cristalizadas vs base: +0.0044 bpc; aleatorias vs base: +0.0068 bpc
+
+Ejemplos de clases cristalizadas (256 clases, PPMI+MinHash, cuenta ≥ 3; 8 palabras más frecuentes de cada una):
+  [   6 palabras] you I he that it they
+  [  23 palabras] MENENIUS CORIOLANUS SICINIUS BRUTUS Citizen COMINIUS MARCIUS VOLUMNIA
+  [   1 palabras] the
+  [   6 palabras] him them me this us thee
+  [   3 palabras] have be is
+  [   1 palabras] to
+  [   5 palabras] are will do would did
+  [   2 palabras] a my
+  [   1 palabras] and
+  [   2 palabras] your his
+  [   1 palabras] of
+  [   3 palabras] as but now
+
+tiempo total: 169s

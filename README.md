@@ -13,12 +13,20 @@ Reimplementación desde cero, **solo con `std`** (sin crates), de:
 
 Frente a un Transformer entrenado (3 semillas, selección solo por validación), la TRN-v5+H **gana en 8 de 22 casos, empata en 13 y pierde en 1**, y entrena entre 10³ y 10⁵ veces más rápido. Gana en memoria asociativa y con pocos datos. Las victorias en sort y en la suma modular vienen de hipótesis estructurales (ver PAPER §6).
 
-**Texto real (Tiny Shakespeare, PAPER §7).** La TRN-LM jerárquica sin neuronas obtiene **2,123 bpc en test** (2,139 con contadores de 4 bits). Ajustarla cuesta 8,6 s en 1 hilo. Los Transformers entrenados aquí en CPU durante 1–1,5 h con 16 hilos se quedan en 2,44 y 2,55 bpc. nanoGPT en GPU reporta ≈ 2,12 en el mismo tramo. La TRN-LM es honestamente un modelo de n-gramas con caché y mezcla bayesiana: competitivo a esta escala, pero no un sustituto de los Transformers a gran escala.
+**Texto real (Tiny Shakespeare, PAPER §7).** La TRN-LM jerárquica sin neuronas obtiene **2,123 bpc en test** (2,139 con contadores de 4 bits). Ajustarla cuesta 8,6 s en 1 hilo.
+
+**Duelo en GPU.** El "baby GPT" de nanoGPT (10,8 M de parámetros), reimplementado en PyTorch y entrenado en GPU, obtiene 2,482 con el mismo protocolo. Con los datos de entrenamiento de nanoGPT:
+- la TRN obtiene **2,030 sin mirar test**;
+- el Transformer obtiene 2,108 eligiendo su checkpoint sobre test, como hace nanoGPT, que publica ≈ 2,120.
+
+Al Transformer no le falta cómputo: le faltan datos, porque sobreajusta.
+
+La TRN-LM es honestamente un modelo de n-gramas con caché y mezcla bayesiana: competitivo a esta escala, pero no un sustituto de los Transformers a gran escala. La generalización por similitud de SDRs (PAPER §7.8) da clases de palabras con sentido, pero no mejora el modelo: es un resultado negativo.
 
 ## Ejecutar
 
 ```bash
-cargo test --release                 # 30 tests: gradient-check, invertibilidad, controles negativos, splits disjuntos…
+cargo test --release                 # 31 tests: gradient-check, invertibilidad, controles negativos, splits disjuntos…
 cargo run --release --bin audit      # verifica numéricamente las afirmaciones de la teoría → results/AUDITORIA.md
 cargo run --release --bin bench      # benchmark completo (≈1-2 h con 16 hilos) → results/BENCH.md + bench_raw.csv
 cargo run --release --bin bench -- --quick            # 1 semilla, 1 tamaño (≈8 min)
@@ -38,6 +46,9 @@ sha256sum data/tinyshakespeare.txt   # 86c4e6aa9db7c042ec79f339dcb96d42b0075e16b
 cargo run --release --bin lm -- --budget 4500 --d 128 --layers 4 --ctx 64   # TRN-LM vs Transformer → results/LM.md
 cargo run --release --example lmmix         # TRN-LM jerárquica (búsqueda de estructura por val)
 cargo run --release --example lmq           # ídem con contadores de 4 bits
+cargo run --release --example lmsim         # clases por resonancia de SDRs vs control aleatorio
+cargo run --release --example lmnano        # TRN con los datos de entrenamiento de nanoGPT
+python baselines/gpt_torch.py               # Transformer en GPU (PyTorch + CUDA) → results/LM_gpu.md
 ```
 
 `TRN_THREADS=n` limita los hilos.
@@ -53,12 +64,14 @@ cargo run --release --example lmq           # ídem con contadores de 4 bits
 | `src/trn.rs` | `Literal`, `Mem` (v3), `Proto` (v4), `GrooveModel` (v5, con contadores de 4 bits) y el codificador de rasgos |
 | `src/algebra.rs` | hipótesis estructurales: cristalización algebraica, puntero, orden cristalizado |
 | `src/lm.rs` | TRN-LM: memoria de contextos con claves SDR, Kneser-Ney (simple/modificado), sonda de inducción |
+| `src/sim.rs` | SDRs distribucionales (PPMI + weighted MinHash), resonancia, cristalización de clases y control aleatorio |
 | `src/lm2.rs` | TRN-LM jerárquica: cadenas de contextos (caracteres, palabras, línea, salto), inducción y mezcla bayesiana *fixed share* |
 | `src/tasks.rs` | XOR, copy, reverse, sort, sentimiento con negación y "pero", recall asociativo, suma modular |
 | `src/bin/audit.rs` | auditoría A1–A9 |
 | `src/bin/bench.rs` | protocolo de comparación |
 | `src/bin/lm.rs` | duelo en Tiny Shakespeare: TRN-LM vs Transformer causal (paralelismo de datos) |
-| `examples/lm*.rs` | TRN-LM jerárquica (`lmmix`), 4 bits (`lmq`), barridos (`lmtrn`) y diagnóstico por experto (`lmdiag`) |
+| `examples/lm*.rs` | TRN-LM jerárquica (`lmmix`), 4 bits (`lmq`), barridos (`lmtrn`) y diagnóstico por experto (`lmdiag`), similitud (`lmsim`, `simdiag`) y datos de nanoGPT (`lmnano`) |
+| `baselines/gpt_torch.py` | Transformer "baby GPT" en GPU (PyTorch), mismo split y métrica; `--nanogpt-protocol` = control |
 
 ## Protocolo de comparación
 

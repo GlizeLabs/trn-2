@@ -129,4 +129,25 @@ Detalle en `PAPER.md` §7. Test = último 10 % del texto, el mismo tramo que usa
   - Los expertos "dormidos" (inducción sin coincidencia) ganaban peso de forma espuria en la mezcla. Se corrigió actualizándolos con la probabilidad de la mezcla; val pasó de 2,194 a 2,086.
   - Congelar una instantánea de los pesos era frágil; ahora se congela su promedio temporal.
   - El tramo de test es intrínsecamente más difícil para los n-gramas que val (caracteres(6): 2,232 en val y 2,419 en test). Se diagnosticó con `examples/lmdiag.rs`; no es un error.
-- **Lectura honesta:** es la familia clásica n-gramas + caché + mezcla de contextos (PPM, PAQ). Gana aquí porque el Transformer está limitado por el cómputo de una CPU. A gran escala no hay evidencia a su favor, y su memoria crece con los datos.
+- **Lectura honesta:** es la familia clásica n-gramas + caché + mezcla de contextos (PPM, PAQ). A gran escala no hay evidencia a su favor, y su memoria crece con los datos.
+
+---
+
+## 7. Duelo en GPU y similitud (añadido en v5.2)
+
+- **Error propio corregido.** En v5.1 se afirmó que el Transformer perdía "porque está limitado por el cómputo de una CPU". **Era falso.**
+  - Se reimplementó el "baby GPT" de nanoGPT en PyTorch (10,8 M de parámetros) y se entrenó en una GTX 1650.
+  - Llega a val 2,199, casi lo mismo que el Transformer A de CPU (2,208), y sobreajusta desde la iteración 1.500.
+  - Su test es 2,482, frente a 2,123 de la TRN.
+  - El límite es la cantidad de datos.
+- **De dónde sale el ≈ 2,12 de nanoGPT.** nanoGPT entrena con [0, 90 %), que incluye nuestro tramo de val, de las mismas obras que test, y elige su checkpoint sobre test.
+  - Replicado en la GPU local: 2,108. La implementación es correcta.
+  - La TRN con esos mismos datos de entrenamiento obtiene **2,030 sin mirar test** (`examples/lmnano.rs`).
+- **Similitud por resonancia (`src/sim.rs`).**
+  - Errores encontrados y corregidos durante el experimento:
+    - con PPMI y argmax por segmento, solo el 12–24 % de los vecinos coincidía con el coseno exacto. Con *weighted MinHash* coincide el 47 % (`examples/simdiag.rs`);
+    - el centroide de cristalización necesitaba ≈ 1 GB de votos; se sustituyó por un búfer por segmento.
+  - Resultado:
+    - las clases cristalizadas tienen sentido (modales, preposiciones, posesivos, personajes) y superan a un control aleatorio con los mismos tamaños;
+    - pero no mejoran la TRN-LM en test: 2,1282 frente a 2,1231 de la base con el 100 % de los datos, y 2,4669 frente a 2,4625 con el 10 %.
+  - **Resultado negativo.**

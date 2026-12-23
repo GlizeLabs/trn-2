@@ -1,6 +1,6 @@
 # Topological Resonance Networks v5: especificación corregida y validación honesta
 
-**Glize Labs** · diciembre de 2026 · versión 5.1
+**Glize Labs** · diciembre de 2026 · versión 5.2
 Reconstrucción, auditoría y experimentos en Rust puro: este repositorio (`trn-2`).
 
 ---
@@ -26,7 +26,15 @@ Presentamos la **TRN v5**, que corrige la teoría sin convertirla en una red neu
 
 Frente a un Transformer **entrenado de verdad** (AdamW, búsqueda de hiperparámetros por validación, 3 semillas), en 7 tareas simples y hasta 4 tamaños de datos, la TRN-v5+H **gana en 8 de 22 casos, empata en 13 y pierde en 1**. Entrena entre 10³ y 10⁵ veces más rápido y admite **entrenamiento con contadores de 4 bits** con pérdida nula o pequeña. Las victorias se concentran en **pocos datos** y en **memoria asociativa**. Las de sort y suma modular se deben a hipótesis estructurales, que son sesgos inductivos fuertes y no memoria (§6).
 
-**En texto real** (Tiny Shakespeare, §7), una TRN-LM jerárquica sin neuronas (memorias de contexto + Kneser-Ney + inducción por unbinding + mezcla bayesiana) obtiene **2,123 bpc en test** con 8,6 s de ajuste en 1 hilo, o **2,139 bpc con contadores de 4 bits**. Los Transformers entrenados aquí en CPU, con 1–1,5 h × 16 hilos, se quedan en 2,44 y 2,55 bpc. Es el nivel que reporta nanoGPT con un Transformer de ≈ 10 M de parámetros en GPU (≈ 2,12 bpc en el mismo tramo). La TRN-LM es, sin eufemismos, un modelo de n-gramas con caché y mezcla: competitivo a esta escala, sin evidencia de que escale como un Transformer.
+**En texto real** (Tiny Shakespeare, §7), una TRN-LM jerárquica sin neuronas (memorias de contexto + Kneser-Ney + inducción por unbinding + mezcla bayesiana) obtiene **2,123 bpc en test** con 8,6 s de ajuste en 1 hilo, o **2,139 bpc con contadores de 4 bits**.
+
+**Duelo en GPU (§7.7).** El Transformer "baby GPT" de nanoGPT (10,8 M de parámetros), reimplementado en PyTorch y entrenado 71 min en una GTX 1650, queda en **2,482 bpc** con el mismo protocolo: selección por val y test evaluado una vez. Con el protocolo de nanoGPT (train = primer 90 % y checkpoint elegido sobre test) reproduce la cifra publicada: 2,108 bpc frente a ≈ 2,120. Con esos mismos datos de entrenamiento y sin mirar test, **la TRN obtiene 2,030 bpc**.
+
+En GPU el Transformer no está limitado por el cómputo: sobreajusta desde la iteración 1.500. Lo que le limita es la cantidad de datos.
+
+La TRN-LM es, sin eufemismos, un modelo de n-gramas con caché y mezcla: competitivo a esta escala, sin evidencia de que escale como un Transformer.
+
+**Similitud entre palabras (§7.8).** Las clases de palabras cristalizadas por resonancia de SDRs distribucionales capturan categorías reales: modales, preposiciones, posesivos y nombres de personaje. Superan siempre a un control aleatorio con los mismos tamaños de clase, pero **no mejoran la TRN-LM en test**. Es un resultado negativo.
 
 ---
 
@@ -260,7 +268,9 @@ Configuraciones:
 | **A** | 128 | 4 | 64 | 816.193 | 4.500 s | 10.367 |
 | **B** | 192 | 6 | 128 | 2.714.561 | 5.400 s | 1.699 |
 
-**Control de la implementación.** El README de nanoGPT describe una configuración para CPU casi igual a A (d=128, 4 capas, contexto 64, 2.000 iteraciones) y reporta una pérdida de 1,88 (en nats, 2,71 bpc). Nuestro A llega a 2,21 bpc en val y 2,44 en test. Por tanto, nuestro Transformer no está roto; está limitado por el cómputo de una CPU.
+**Control de la implementación.** El README de nanoGPT describe una configuración para CPU casi igual a A (d=128, 4 capas, contexto 64, 2.000 iteraciones) y reporta una pérdida de 1,88 (en nats, 2,71 bpc). Nuestro A llega a 2,21 bpc en val y 2,44 en test. Por tanto, nuestro Transformer no está roto.
+
+*Corrección (v5.2):* en v5.1 se añadía aquí que el Transformer "está limitado por el cómputo de una CPU". **Era falso.** En GPU, un modelo 13 veces mayor llega a val 2,199, prácticamente lo mismo que A (2,208), y después sobreajusta (§7.7).
 
 ### 7.4 Resultados en test
 
@@ -273,7 +283,7 @@ Configuraciones:
 | TRN-LM jerárquica, 4 bits saturante | 2,1665 | 56,0 % | ídem |
 | Transformer A (816 k parámetros) | 2,4404 | 52,5 % | 4.022 s · 16 hilos ≈ 17,9 CPU·h |
 | Transformer B (2,7 M parámetros) | 2,5480 | 49,7 % | 5.403 s · 16 hilos ≈ 24 CPU·h |
-| *Referencia externa, no ejecutada aquí*: nanoGPT "baby GPT" (6 capas, d=384, contexto 256, dropout 0,2), una GPU A100 | ≈ 2,120 (1,4697 nats) | — | ≈ 3 min de A100 |
+| Transformer GPU "baby GPT" (10,8 M parámetros, PyTorch, §7.7) | 2,4821 | 53,6 % | 4.273 s · GTX 1650 |
 
 **Curvas de val.** Ninguno de los dos Transformers alcanzó en val a la TRN-LM dentro de su presupuesto:
 - A bajó de 2,70 a 2,208 bpc, todavía mejorando lentamente;
@@ -313,10 +323,100 @@ Transformer: I have brought the regior of dagger wretched myself! / Third Messen
 
 Ambos producen el formato de la obra (nombres de personaje y versos) con sintaxis local verosímil y sin coherencia global. En la escala de este experimento no hay diferencia cualitativa clara.
 
-### 7.7 Lectura honesta de §7
+### 7.7 Duelo en GPU (PyTorch) y el protocolo de nanoGPT
+
+Para descartar que el Transformer perdiera por falta de cómputo, se reimplementó el "baby GPT" de nanoGPT en PyTorch (`baselines/gpt_torch.py`, implementación propia) y se entrenó en la GPU local.
+
+- **Hardware.** NVIDIA GTX 1650 (4 GB), PyTorch 2.14.1, fp32.
+- **Modelo.** 6 capas, 6 cabezas, d=384, contexto 256, dropout 0,2 y *weight tying*: 10.770.816 parámetros.
+- **Entrenamiento.** AdamW con lr 1e-3→1e-4 (coseno, warmup 100), β=(0,9, 0,99), wd 0,1, batch 64, clip 1,0 y 5.000 iteraciones. Es la configuración publicada por nanoGPT.
+- **Evaluación.** Se puntúa **cada** carácter del tramo una vez, con al menos 128 caracteres de contexto.
+
+**Mismo protocolo que el resto de §7** (train = [0, 85,5 %), checkpoint elegido por val, test evaluado una vez):
+
+| iteración | 250 | 500 | 1.000 | **1.500** | 2.000 | 3.000 | 4.000 | 5.000 |
+|---|---|---|---|---|---|---|---|---|
+| val bpc | 3,004 | 2,493 | 2,251 | **2,199** | 2,222 | 2,386 | 2,591 | 2,735 |
+
+- Mejor val 2,1987 en la iteración 1.500. **Test 2,4821 bpc** (exactitud 53,6 %) tras 4.273 s.
+- Desde la iteración 1.500 el modelo sobreajusta: la pérdida de train sigue bajando de 1,23 a 0,78 nats.
+- El Transformer A de CPU (816 k parámetros) llegó a val 2,208. Con 13 veces más parámetros, contexto 4 veces mayor y GPU, val solo baja 0,009.
+- **El límite es la cantidad de datos, no el cómputo.**
+
+**Control con el protocolo de nanoGPT.** Train = [0, 90 %), es decir, incluye nuestro tramo de val, y el checkpoint se elige **sobre test**. No es un resultado válido; solo sirve para validar la implementación frente a la cifra publicada.
+- Mejor test 2,1077 bpc, en la iteración 1.500 (exactitud 57,1 %).
+- nanoGPT publica 1,4697 nats = 2,1203 bpc en una A100. **La implementación reproduce la cifra publicada.**
+
+**La TRN con los mismos datos de entrenamiento que nanoGPT** (`examples/lmnano.rs`):
+- los pesos de la mezcla se aprenden en val con las memorias ajustadas en [0, 85,5 %), como antes;
+- después las memorias se reajustan contando en [0, 90 %) y los pesos se mantienen congelados;
+- test se evalúa una vez, sin ninguna selección sobre él.
+
+| modelo · datos de entrenamiento [0, 90 %) | test bpc | exactitud top-1 | ¿selección sobre test? |
+|---|---|---|---|
+| **TRN-LM jerárquica** (memorias [0, 90 %)) | **2,0302** | **58,7 %** | no |
+| Transformer GPU, protocolo de nanoGPT | 2,1077 | 57,1 % | sí (lo favorece) |
+| nanoGPT publicado (A100) | 2,1203 | — | sí |
+
+**Lectura.**
+- El tramo [85,5 %, 90 %) pertenece a las mismas obras y personajes que test. Añadirlo a train mejora al Transformer en 0,37 bpc (2,482 → 2,108) y a la TRN en 0,09 (2,123 → 2,030).
+- La TRN dependía menos de él. Una explicación plausible, **no verificada**, es que su caché de inducción, de 4.000 caracteres, ya se adapta a la obra en curso.
+- Con datos idénticos, la TRN aventaja al Transformer en GPU por 0,078 bpc, aunque al Transformer se le permitió elegir su checkpoint sobre test.
+
+Logs: `results/LM_gpu.md`, `results/LM_gpu_nanogpt_protocol.md` y `results/lmnano.log`.
+
+### 7.8 Experimento: similitud por resonancia de SDRs (resultado negativo)
+
+**Pregunta.** ¿Ayuda que la TRN generalice entre palabras parecidas? Un n-grama solo usa lo que ha visto literalmente. Si "king" y "queen" tienen SDRs que resuenan, lo aprendido tras una debería transferirse a la otra.
+
+**Método** (`src/sim.rs`), todo por conteo:
+1. **Estadística distribucional.** Se cuentan las palabras vecinas en las posiciones ±1 y ±2 y se pondera con PPMI con suavizado de contexto 0,75.
+2. **Proyección a SDR.** Se usan L = 256 segmentos de W = 1.024 bits. En cada segmento gana un contexto, por *weighted MinHash* (carrera exponencial). Así, la probabilidad de que dos palabras coincidan en un segmento crece con su similitud ponderada.
+3. **Resonancia.** Es el número de segmentos que coinciden.
+4. **Cristalización de clases.** Las palabras se asignan por máxima resonancia a C centroides (C ∈ {16, 64, 256, 1.024}). Cada centroide es la moda por segmento y se inicializa por el punto más lejano.
+5. **Experto de clases.** Es una cadena nueva de la mezcla: el contexto son las clases de las palabras anteriores.
+6. **Control negativo.** Clases **aleatorias** con exactamente los mismos tamaños.
+
+**Diagnóstico de la proyección** (`examples/simdiag.rs`, `results/simdiag.log`). Se mide qué fracción de los 10 vecinos de las 300 palabras más frecuentes coincide con los vecinos por coseno exacto:
+- con PPMI y argmax por segmento (la primera versión), solo coincide el 12–24 %; los vecinos de "king" salen basura (contrary, resemblance, hall…);
+- con MinHash coincide el 47 %; los vecinos de "king" son father, queen, mother, man y duke.
+
+Vecinos por resonancia (PPMI + MinHash):
+
+```
+king:  father queen mother man life      sweet: tender gentle dear brave noble valiant
+go:    come stay speak bring hear        my:    thy your his our a
+Romeo: Tybalt Angelo stay Juliet Clarence
+```
+
+Clases cristalizadas (256 clases; las 8 palabras más frecuentes de cada una):
+
+```
+will shall do would hath may must should      of in with for by from
+your thy our her their                        be are was am were had made art
+GLOUCESTER YORK ROMEO MENENIUS VINCENTIO CORIOLANUS …
+```
+
+**Resultados** (`results/lmsim_full.log`, `results/lmsim_frac10.log`). Base = la mejor TRN jerárquica de §7.2. Hay 16 configuraciones: 4 variantes de SDR × 4 valores de C.
+
+| datos de train | configuraciones que mejoran val (reales) | configuraciones que mejoran val (aleatorias) | elegida por val | test base | test + clases | test + clases aleatorias |
+|---|---|---|---|---|---|---|
+| 100 % | 15 de 16 (−0,002 a −0,006) | 0 de 16 | 256 + 1.024 clases, √c·PPMI | 2,1231 | 2,1282 | 2,1356 |
+| 10 % | 1 de 16 | 0 de 16 | 16 clases, √c·PPMI | 2,4625 | 2,4669 | 2,4693 |
+
+**Lectura.**
+- La similitud distribucional **contiene señal real**: las clases cristalizadas superan al control aleatorio en las dos evaluaciones de test y en 29 de las 32 comparaciones en val. Las 3 excepciones, todas con 1.024 clases y el 10 % de los datos, difieren en 0,0002.
+- Pero **no aportan nada neto** a nivel de carácter, ni con todos los datos ni con el 10 %. La mejora en val (−0,007) no se traslada a test (+0,005), aunque los pesos se congelan igual que en la base.
+- La explicación probable es que el experto de caracteres(8) y la inducción ya capturan casi todo lo que aporta la identidad de las palabras anteriores, y la clase es una versión borrosa de esa información.
+- Se registra como **resultado negativo**: la generalización por resonancia funciona como representación (vecinos y clases), pero no mejora este modelo de lenguaje.
+
+### 7.9 Lectura honesta de §7
 
 - **Qué es la TRN-LM.** Sin eufemismos, es la familia clásica de modelos de n-gramas con suavizado Kneser-Ney, caché y mezcla de contextos, como en PPM, CTW o PAQ: técnicas conocidas desde los años 80 y 90. La aportación TRN es la formulación: claves como SDRs ligados, inducción como unbinding y todo como conteo, sin gradiente. **Demuestra que una TRN sin neuronas es un modelo de lenguaje competitivo a esta escala. No demuestra un mecanismo nuevo.**
-- **El Transformer está limitado por el cómputo de una CPU.** Un Transformer de ≈ 10 M de parámetros en GPU (nanoGPT) llega a ≈ 2,120 bpc en el mismo tramo, al nivel de nuestra TRN jerárquica (2,1231). El número de nanoGPT se eligió sobre ese mismo tramo y se estimó con lotes aleatorios, así que la comparación es aproximada. Los Transformers mejoran con escala. Los modelos de n-gramas se saturan y su memoria crece con los datos, así que **no se afirma superioridad a mayor escala**.
+- **El Transformer no está limitado por el cómputo, sino por los datos** (corregido en v5.2; v5.1 decía lo contrario).
+  - En GPU, con 10,8 M de parámetros, val apenas mejora (2,199 frente a 2,208) y el modelo sobreajusta desde la iteración 1.500.
+  - El ≈ 2,120 de nanoGPT, que v5.1 ponía "al nivel" de la TRN, se debe a que entrena también con nuestro tramo de val y elige su checkpoint sobre test. Con esos mismos datos, la TRN obtiene 2,030 sin mirar test (§7.7).
+  - 1,1 M de caracteres es poco texto para un Transformer. Los Transformers mejoran con escala. Los modelos de n-gramas se saturan y su memoria crece con los datos, así que **no se afirma superioridad a mayor escala**.
 - **Ventajas que tuvo la TRN:**
   - su caché de inducción mira 4.000 caracteres atrás, frente a un contexto de 64 o 128 del Transformer;
   - aprende sus 8×7 pesos de mezcla recorriendo val, mientras que el Transformer solo usa val para elegir instantánea;
@@ -331,7 +431,7 @@ Ambos producen el formato de la obra (nombres de personaje y versos) con sintaxi
 ## 8. Reproducibilidad
 
 ```bash
-cargo test --release                       # 30 tests (gradient-check, invertibilidad, controles negativos…)
+cargo test --release                       # 31 tests (gradient-check, invertibilidad, controles negativos…)
 cargo run --release --bin audit            # auditoría de la teoría → results/AUDITORIA.md
 cargo run --release --bin bench            # benchmark completo → results/BENCH.md, bench_raw.csv
 cargo run --release --example quant4       # entrenamiento con contadores de 4 bits
@@ -342,9 +442,16 @@ cargo run --release --example lmmix              # TRN-LM jerárquica: búsqueda
 cargo run --release --example lmmix -- 0.1       # con el 10 % de train
 cargo run --release --example lmq                # TRN-LM jerárquica con contadores de 4 bits
 cargo run --release --example lmtrn              # barrido orden × KN × bits de la TRN-LM simple
+cargo run --release --example lmsim              # §7.8: clases por resonancia de SDRs vs control aleatorio (≈ 6 min)
+cargo run --release --example simdiag            # §7.8: vecinos por coseno exacto vs resonancia
+cargo run --release --example lmnano             # §7.7: TRN con los datos de entrenamiento de nanoGPT
+# §7.7: Transformer en GPU (requiere PyTorch con CUDA; no es parte del código Rust)
+python baselines/gpt_torch.py --budget 7200 --iters 5000                       # protocolo de este trabajo
+python baselines/gpt_torch.py --budget 7200 --iters 5000 --nanogpt-protocol \
+       --out results/LM_gpu_nanogpt_protocol.md                                  # control (elige sobre test)
 ```
 
-Rust puro (solo `std`), PRNG determinista con semillas fijas.
+Rust puro (solo `std`), PRNG determinista con semillas fijas. La única excepción es la línea base en GPU (`baselines/gpt_torch.py`, Python + PyTorch).
 
 ## Referencias
 

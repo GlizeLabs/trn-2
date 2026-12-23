@@ -10,3 +10,4 @@ pub mod stats;
 pub mod algebra;
 pub mod lm;
 pub mod lm2;
+pub mod sim;
