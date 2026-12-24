@@ -34,6 +34,7 @@ p.add_argument("--seed", type=int, default=1337)
 p.add_argument("--out", default="results/LM_gpu.md")
 p.add_argument("--data", default="tiny", choices=["tiny", "enwik8"])
 p.add_argument("--accum", type=int, default=1, help="micro-lotes por lote (mismo gradiente, menos memoria)")
+p.add_argument("--ckpt", default="", help="checkpoint: se guarda en cada evaluación y, si existe, se reanuda desde él")
 p.add_argument("--val-chars", type=int, default=0, help="si > 0, el checkpoint se elige con los primeros N caracteres de val")
 p.add_argument("--nanogpt-protocol", action="store_true", help="CONTROL: entrena con [0, 90 %) y elige el checkpoint sobre el tramo final (= test), como nanoGPT. No es un resultado válido.")
 args = p.parse_args()
@@ -49,8 +50,13 @@ else:
 alpha = sorted(set(raw))
 lut = torch.zeros(256, dtype=torch.uint8)
 lut[torch.tensor(alpha)] = torch.arange(len(alpha), dtype=torch.uint8)
-data = lut[torch.frombuffer(bytearray(raw), dtype=torch.uint8).long()]  # uint8: 1 byte por carácter
+# uint8: 1 byte por carácter; conversión por trozos para no crear una copia int64 de todo el texto
+raw_t = torch.frombuffer(bytearray(raw), dtype=torch.uint8)
 del raw
+data = torch.empty(len(raw_t), dtype=torch.uint8)
+for i in range(0, len(raw_t), 1 << 22):
+    data[i:i + (1 << 22)] = lut[raw_t[i:i + (1 << 22)].long()]
+del raw_t
 n, V = len(data), len(alpha)
 if args.data == "tiny":
     tr_full, va_end = int(n * 0.855), int(n * 0.9)
@@ -197,8 +203,33 @@ say("| iteración | tiempo (s) | loss train (nats, media móvil) | val bpc |")
 say("|---|---|---|---|")
 best = (float("inf"), None, 0)
 ema = None
-t_start = time.time()
-for it in range(1, iters + 1):
+it0, t_off = 0, 0.0
+import os
+if args.ckpt and os.path.exists(args.ckpt):
+    ck = torch.load(args.ckpt, map_location="cpu", weights_only=False)
+    model.load_state_dict(ck["model"])
+    opt.load_state_dict(ck["opt"])
+    it0, iters, eval_every = ck["it"], ck["iters"], ck["eval_every"]
+    best, ema, log, t_off = (ck["best_val"], ck["best_state"], ck["best_it"]), ck["ema"], ck["log"], ck["elapsed"]
+    md[:] = ck["md"]
+    torch.set_rng_state(ck["rng_cpu"])
+    torch.cuda.set_rng_state(ck["rng_cuda"])
+    print(f"(reanudado desde {args.ckpt}: iteración {it0} de {iters})", flush=True)
+    del ck
+
+
+def save_ckpt(it, el):
+    if not args.ckpt:
+        return
+    ck = {"model": model.state_dict(), "opt": opt.state_dict(), "it": it, "iters": iters, "eval_every": eval_every,
+          "best_val": best[0], "best_state": best[1], "best_it": best[2], "ema": ema, "log": log, "elapsed": el, "md": md,
+          "rng_cpu": torch.get_rng_state(), "rng_cuda": torch.cuda.get_rng_state()}
+    torch.save(ck, args.ckpt + ".tmp")
+    os.replace(args.ckpt + ".tmp", args.ckpt)
+
+
+t_start = time.time() - t_off
+for it in range(it0 + 1, iters + 1):
     lr = 1e-3 * it / warm if it <= warm else min_lr + 0.5 * (1e-3 - min_lr) * (1 + math.cos(math.pi * (it - warm) / max(1, iters - warm)))
     for g in opt.param_groups:
         g["lr"] = lr
@@ -219,7 +250,8 @@ for it in range(1, iters + 1):
         say(f"| {it} | {el:.0f} | {ema:.3f} | {vb:.4f} |")
         log.append((it, el, ema, vb))
         if vb < best[0]:
-            best = (vb, {k: v.detach().clone() for k, v in model.state_dict().items()}, it)
+            best = (vb, {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}, it)
+        save_ckpt(it, el)
 train_s = time.time() - t_start
 model.load_state_dict(best[1])
 t1 = time.time()

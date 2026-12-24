@@ -23,12 +23,16 @@ Al Transformer no le falta cómputo: le faltan datos, porque sobreajusta.
 
 **Memoria.** Con surcos compactos, la TRN ocupa 30 MB (antes 350) con resultados idénticos. Con olvido de surcos débiles, 12 MB dan 2,129 bpc y 3,5 MB dan 2,247. Con la misma memoria que el Transformer pequeño (3,3 MB, 2,440), la TRN sigue ganando.
 
+**Escala (PAPER §8).** En enwik8 (100 MB), la TRN llega a 1,561 bpc, pero el Transformer en GPU va mejor (1,40 en val): con mucho texto, **la TRN pierde**.
+
+**Composición (PAPER §10).** La TRN responde relaciones de 2 y 3 pasos que nunca guardó, con un 100 % hasta 100.000 entidades.
+
 La TRN-LM es honestamente un modelo de n-gramas con caché y mezcla bayesiana: competitivo a esta escala, pero no un sustituto de los Transformers a gran escala. La generalización por similitud de SDRs (PAPER §7.8) da clases de palabras con sentido, pero no mejora el modelo: es un resultado negativo.
 
 ## Ejecutar
 
 ```bash
-cargo test --release                 # 32 tests: gradient-check, invertibilidad, controles negativos, splits disjuntos…
+cargo test --release                 # 34 tests: gradient-check, invertibilidad, controles negativos, splits disjuntos…
 cargo run --release --bin audit      # verifica numéricamente las afirmaciones de la teoría → results/AUDITORIA.md
 cargo run --release --bin bench      # benchmark completo (≈1-2 h con 16 hilos) → results/BENCH.md + bench_raw.csv
 cargo run --release --bin bench -- --quick            # 1 semilla, 1 tamaño (≈8 min)

@@ -1,6 +1,6 @@
 # Topological Resonance Networks v5: especificación corregida y validación honesta
 
-**Glize Labs** · diciembre de 2026 · versión 5.2
+**Glize Labs** · diciembre de 2026 · versión 5.4
 Reconstrucción, auditoría y experimentos en Rust puro: este repositorio (`trn-2`).
 
 ---
@@ -33,6 +33,10 @@ Frente a un Transformer **entrenado de verdad** (AdamW, búsqueda de hiperparám
 En GPU el Transformer no está limitado por el cómputo: sobreajusta desde la iteración 1.500. Lo que le limita es la cantidad de datos.
 
 La TRN-LM es, sin eufemismos, un modelo de n-gramas con caché y mezcla: competitivo a esta escala, sin evidencia de que escale como un Transformer.
+
+**Escala (§8).** En enwik8 (90 MB de train), la mejor TRN obtiene 1,561 bpc en test, y la tendencia del Transformer en GPU (1,40 en val y bajando) indica que **pierde por ~0,15–0,2 bpc**. La corrida del Transformer se cortó antes de su evaluación en test.
+
+**Composición (§10).** Con lectura por resonancia, la TRN responde relaciones de 2 y 3 pasos que nunca almacenó, con un 100 % hasta 100.000 entidades. Lo consigue por construcción algebraica.
 
 **Similitud entre palabras (§7.8).** Las clases de palabras cristalizadas por resonancia de SDRs distribucionales capturan categorías reales: modales, preposiciones, posesivos y nombres de personaje. Superan siempre a un control aleatorio con los mismos tamaños de clase, pero **no mejoran la TRN-LM en test**. Es un resultado negativo.
 
@@ -484,10 +488,106 @@ Con la misma memoria que el Transformer pequeño, o con una cuarta parte de la d
 
 ---
 
-## 8. Reproducibilidad
+## 8. Escala: enwik8 (100 MB de Wikipedia) — la TRN pierde
+
+**Datos.** `enwik8` (100.000.000 bytes, sha256 `2b49720e…`, vocabulario 205). Split estándar:
+- train = primeros 90 MB;
+- val = los 5 MB siguientes;
+- test = los últimos 5 MB.
+
+**Conteo a escala** (`fit_big`):
+- eventos empaquetados en 8 bytes, conteo por ordenación en particiones y 6 hilos;
+- olvido durante la construcción (niveles ≥ 5, cuenta < 2);
+- da el mismo resultado que `fit` + `prune_min_total` (test `fit_big_equals_fit_then_prune`).
+
+**Cambios de teoría probados aquí, todos sin gradientes:**
+- **Inducción de largo alcance** (`LongInd`): un índice de tamaño fijo (2²² posiciones por longitud) que va de la huella de los últimos m símbolos a la última posición donde aparecieron, sobre todo lo leído. La coincidencia se verifica y se alarga hacia atrás, y la confianza por longitud se estima contando aciertos.
+- **Calibración secundaria por conteo** (`Sse`, al estilo de la *secondary escape estimation* de PPMII): para el símbolo más probable se cuentan los aciertos por nivel de confianza (33 cubos logit) y por selector, y se corrige con p' = ½·p + ½·frecuencia.
+- **Selector con profundidad:** los pesos de la mezcla dependen además de la profundidad del contexto encontrado.
+
+**TRN** (`examples/enwik.rs`, `results/enwik_trn.log`, `results/enwik_trn_v2.log`). Las variantes de mezcla se eligen por val, y test se evalúa una vez, para la base y para la elegida.
+
+| TRN | netras / memoria | ajuste | val bpc | **test bpc** |
+|---|---|---|---|---|
+| v1: caracteres(8) + palabras + línea, inducción {2,4,6,10} | 29,4 M contextos, 391 MB | 15 min · 6 hilos | 1,6542 | **1,6436** |
+| v2 base: caracteres(12) | 51,6 M contextos, 688 MB | 33 min · 6 hilos | 1,6360 | 1,6312 |
+| v2 + largo alcance {24, 12} | | | 1,6238 | — |
+| v2 + largo alcance + SSE | | | 1,6073 | — |
+| **v2 + largo alcance + SSE + profundidad** (elegida por val) | 688 MB + 34 MB de índice | | **1,6049** | **1,5609** |
+
+El pico de RAM fue de 1,8 GB. Con 10 MB de train, una ventana de inducción de 16.000 mejora val solo 0,003 y cuesta 4 veces más tiempo; α = 0,005 empeora.
+
+**Transformer en GPU** ("baby GPT", 10,8 M parámetros, dropout 0, 4 micro-lotes, GTX 1650, `results/enwik_gpu.log`). **La corrida se cortó en la iteración 11.322 de ~12.600** por falta de RAM en el equipo, provocada por otro experimento nuestro, y **no llegó a evaluarse en test**. Su val, medido en los primeros 500 k caracteres de val:
+
+| iteración | 1.258 | 2.516 | 3.774 | 5.032 | 6.290 | 7.548 | 8.806 | 10.064 | 11.322 |
+|---|---|---|---|---|---|---|---|---|---|
+| val bpc | 1,840 | 1,675 | 1,599 | 1,550 | 1,505 | 1,467 | 1,436 | 1,413 | **1,396** |
+
+**Lectura.**
+- No hay cifra de test del Transformer, y su val se mide en un tramo más corto que el de la TRN, así que la comparación exacta queda pendiente. El script ahora guarda checkpoints y puede reanudar.
+- Aun así, la tendencia no deja dudas. Con 90 MB, el Transformer (1,40 en val y bajando) **supera a la TRN** (1,56–1,60) **por ~0,15–0,2 bpc**.
+- Es la predicción de §7.10: con poco texto el Transformer sobreajusta y la TRN gana; con mucho texto generaliza y la TRN, que solo sabe lo que vio literalmente, pierde.
+- Los cambios de teoría de esta sección recortan 0,08 bpc (de 1,6436 a 1,5609), pero no cierran la brecha.
+
+## 9. Olvido por información (Tiny Shakespeare)
+
+La regla de §7.9 olvida lo visto pocas veces. La nueva olvida lo que **no aporta información** (`ChainLm::info_gain`, `prune_info`).
+
+**Cálculo.** Para cada contexto h de nivel j se suma, sobre sus apariciones en train y **dejando uno fuera** (con las cuentas de esa aparición descontadas):
+
+ganancia(h) = Σ log₂ P_j(y) / P_{j−1}(y)
+
+- Un contexto visto una vez vale 0.
+- Uno que predice lo mismo que su versión corta vale ≈ 0.
+- Se borran los contextos con ganancia < θ bits.
+
+Curva completa (`examples/lminfo.rs`, `results/lminfo.log`), comparada a igual memoria con el olvido por cuenta (`results/lmprune.log`):
+
+| memoria | olvido por cuenta: test bpc | **olvido por información: test bpc** (netras) |
+|---|---|---|
+| ≈ 4,8 MB | 2,1959 | **2,1642** (577 k) |
+| ≈ 4,1 MB | 2,2209 | **2,1755** (488 k) |
+| ≈ 3,5 MB | 2,2474 | **2,1934** (396 k) |
+| 2,5 MB | — | **2,3178** (176 k) |
+
+- A igual memoria, el olvido por información es mejor por 0,03–0,05 bpc.
+- Con 2,5 MB (176 mil netras) la TRN sigue ganando a los dos Transformers de Tiny: 2,440 con 3,3 MB y 2,482 con 43 MB.
+- **Fallo:** borrar solo los contextos con ganancia negativa (θ = 0) empeora test (2,1231 → 2,1360). La estimación dejando uno fuera es aproximada en los niveles de continuación.
+- **Pendiente:** medir si esta regla reduce el exponente con que la memoria crece con los datos (hoy ≈ 0,81 con el olvido por cuenta).
+
+## 10. Composición: ¿responde la TRN relaciones que nunca almacenó?
+
+**Tarea** (`examples/twohop.rs`). N entidades y 2 relaciones funcionales aleatorias.
+- Train: todos los hechos de un paso, más consultas de dos pasos del 70 % de las entidades.
+- Val: dos pasos de otro 15 %.
+- Test: dos pasos y **tres pasos** del 15 % restante. Su composición nunca se mostró, y nadie vio tres pasos.
+
+**TRN:**
+- **Guarda solo los hechos de un paso**, en una memoria distribuida por conteo sobre SDRs de bloques: 64 segmentos, clave A ⊛ r y el valor B contado por segmento.
+- **Responde** con unbinding y lectura por resonancia: cada entidad recibe un voto por cada segmento cuyo hueco contiene su valor.
+- **Varios pasos** = encadenar consultas sobre la entidad limpiada.
+
+| modelo | N | 1 paso | 2 pasos (test) | 3 pasos (test) | memoria |
+|---|---|---|---|---|---|
+| TRN, segmentos de 1.024, voto "ganador por segmento" | 1.000 | 99,9 % | 100 % | 99,9 % | 0,9 MB |
+| TRN, segmentos de 1.024, voto "ganador por segmento" | 10.000 | 26,7 % | 6,4 % | 1,8 % | 7,7 MB (se satura) |
+| TRN, segmentos de 1.024, lectura por resonancia | 10.000 | 100 % | 100 % | 100 % | 7,7 MB |
+| **TRN, segmentos de 65.535, lectura por resonancia** | **100.000** | **100 %** | **100 %** | **100 %** | 85 MB |
+| Transformer, 2 capas, d = 64 (única configuración completada) | 1.000 | — | val **1,2 %** (83,2 % en las entidades de train) | — | — |
+
+El azar es 1/N. La búsqueda de hiperparámetros del Transformer (6 configuraciones) se cortó por el mismo fallo de RAM; solo terminó una.
+
+**Lectura honesta.**
+- La TRN **compone relaciones que nunca guardó**, hasta 3 pasos y 100.000 entidades.
+- Pero lo hace **por construcción**: su álgebra de unbinding encadena pasos, y el formato de la consulta le dice qué relación aplicar en cada paso. No descubrió la composición a partir de ejemplos.
+- El Transformer aprende a componer para las entidades que vio componer, pero no generaliza a entidades nuevas. Es una limitación conocida de los Transformers en composición fuera de distribución.
+- Es una tarea de juguete, con relaciones limpias y etiquetadas.
+- La consecuencia para la teoría: **la lectura por resonancia, y no la búsqueda por huella exacta, es lo que permite combinar surcos**. La TRN-LM todavía busca por huella exacta, y llevarle esta lectura es el siguiente paso.
+
+## 11. Reproducibilidad
 
 ```bash
-cargo test --release                       # 32 tests (gradient-check, invertibilidad, controles negativos…)
+cargo test --release                       # 34 tests (gradient-check, invertibilidad, controles negativos…)
 cargo run --release --bin audit            # auditoría de la teoría → results/AUDITORIA.md
 cargo run --release --bin bench            # benchmark completo → results/BENCH.md, bench_raw.csv
 cargo run --release --example quant4       # entrenamiento con contadores de 4 bits
@@ -503,6 +603,12 @@ cargo run --release --example simdiag            # §7.8: vecinos por coseno exa
 cargo run --release --example lmnano             # §7.7: TRN con los datos de entrenamiento de nanoGPT
 cargo run --release --example lmmem              # §7.9: contextos, bytes y pico de RAM (con /usr/bin/time -v)
 cargo run --release --example lmprune            # §7.9: curva memoria-bpc del olvido de surcos
+cargo run --release --example lminfo             # §9: olvido por información
+cargo run --release --example twohop -- 1000     # §10: composición de dos y tres pasos (TRN vs Transformer)
+cargo run --release --example twohop -- 100000 --solo-trn --rapido
+# §8 (enwik8): descargar http://mattmahoney.net/dc/enwik8.zip en data/enwik8
+cargo run --release --example enwik -- --train-mb 90 --order 12 --threads 6 --variants "base;long=24,12+sse+depth"
+python baselines/gpt_torch.py --data enwik8 --budget 10800 --iters 100000 --accum 4 --dropout 0 --val-chars 500000 --ckpt ckpt/enwik.pt
 # §7.7: Transformer en GPU (requiere PyTorch con CUDA; no es parte del código Rust)
 python baselines/gpt_torch.py --budget 7200 --iters 5000                       # protocolo de este trabajo
 python baselines/gpt_torch.py --budget 7200 --iters 5000 --nanogpt-protocol \
