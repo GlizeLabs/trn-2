@@ -1,0 +1,10 @@
+N = 1000 entidades, R = 2 relaciones. Train: 2000 hechos de un paso + 2800 consultas de dos pasos (700 entidades).
+Val: 600 consultas de dos pasos. Test: 600 de dos pasos y 1200 de tres pasos (entidades cuya composición nunca se mostró).
+
+| modelo | 1 paso (train) | 2 pasos (entidades de train) | 2 pasos val | **2 pasos test** | **3 pasos test** | almacenado | tiempo |
+|---|---|---|---|---|---|---|---|
+| TRN, segmentos de 1.024, lectura por ganador | 99.9 % | 99.7 % | 100.0 % | **100.0 %** | **99.9 %** | 2000 hechos, 0.88 MB | 0.27 s |
+| TRN, segmentos de 1.024, lectura por resonancia | 100.0 % | 100.0 % | 100.0 % | **100.0 %** | **100.0 %** | 2000 hechos, 0.88 MB | 0.66 s |
+| TRN, segmentos de 65.535, lectura por resonancia | 100.0 % | 100.0 % | 100.0 % | **100.0 %** | **100.0 %** | 2000 hechos, 1.02 MB | 0.26 s |
+| azar | 0.1 % | | | | | | |
+  Transformer d=64, lr=0.001, wd=0.1: val 1.2 %, 2 pasos (entidades de train) 83.2 %, 11500 pasos, 985 s

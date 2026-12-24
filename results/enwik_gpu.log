@@ -1,0 +1,28 @@
+# Transformer en GPU (PyTorch) — enwik8
+
+GPU: NVIDIA GeForce GTX 1650, PyTorch 2.14.1+cu130. `python baselines/gpt_torch.py --budget 10800.0 --iters 100000 --frac 1.0 --layers 6 --heads 6 --d 384 --block 256 --batch 64 --dropout 0.0 --seed 1337 --out results/ENWIK_gpu.md --data enwik8 --accum 4 --val_chars 500000 --nanogpt_protocol False`
+
+Train usado = [0, 90000000), val = [90000000, 95000000), test = [95000000, 100000000). Vocabulario 205.
+
+Modelo: 6 capas, 6 cabezas, d=384, contexto 256, dropout 0.0, 10824576 parámetros. AdamW lr 1e-3→1e-4 (coseno, warmup 100), β=(0.9, 0.99), wd 0.1, batch 64 (4 micro-lotes), clip 1.0. Checkpoint elegido con val[90000000, 90500000). 809 ms/iteración → 12587 iteraciones (presupuesto 10800 s).
+
+| iteración | tiempo (s) | loss train (nats, media móvil) | val bpc |
+|---|---|---|---|
+| 629 | 532 | 1.543 | 2.1133 |
+| 1258 | 1059 | 1.309 | 1.8402 |
+| 1887 | 1583 | 1.223 | 1.7366 |
+| 2516 | 2112 | 1.182 | 1.6749 |
+| 3145 | 2640 | 1.151 | 1.6354 |
+| 3774 | 3172 | 1.119 | 1.5988 |
+| 4403 | 3733 | 1.099 | 1.5721 |
+| 5032 | 4275 | 1.080 | 1.5495 |
+| 5661 | 4832 | 1.066 | 1.5235 |
+| 6290 | 5375 | 1.052 | 1.5047 |
+| 6919 | 5915 | 1.032 | 1.4852 |
+| 7548 | 6474 | 1.029 | 1.4669 |
+| 8177 | 7025 | 1.012 | 1.4510 |
+| 8806 | 7590 | 0.992 | 1.4357 |
+| 9435 | 8153 | 0.980 | 1.4235 |
+| 10064 | 8705 | 0.975 | 1.4132 |
+| 10693 | 9257 | 0.970 | 1.4023 |
+| 11322 | 9811 | 0.963 | 1.3959 |

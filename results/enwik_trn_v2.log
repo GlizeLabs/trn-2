@@ -1,0 +1,16 @@
+enwik8: vocabulario 205; train = [0, 90000000), val = [90000000, 95000000), test = [95000000, 100000000)
+caracteres(12) + palabras + línea; olvido: niveles ≥ 5 (caracteres) y ≥ 2 (palabras), cuenta < 2; 6 hilos
+  Chars(12): 36243642 contextos, 496.3 MB, 1717s
+  Words: 15249952 contextos, 189.5 MB, 140s
+  Line: 60651 contextos, 1.9 MB, 138s
+memoria de surcos: 687.6 MB; ajuste 1994s
+[base] val 1.6360 bpc (exactitud 68.9 %)
+[long=24,12] val 1.6238 bpc (exactitud 69.2 %)
+[long=24,12+sse] val 1.6073 bpc (exactitud 69.2 %)
+[long=24,12+sse+depth] val 1.6049 bpc (exactitud 69.2 %)
+[long=24,12+sse+a=0.005] val 1.6173 bpc (exactitud 68.8 %)
+[long=32,16,8+sse] val 1.6104 bpc (exactitud 69.1 %)
+val de 6 variantes: 463s
+elegida por val: [long=24,12+sse+depth] (val 1.6049)
+[long=24,12+sse+depth] **TEST 1.5609 bpc, exactitud 70.1 %** (≈ 78 µs/carácter·hilo)
+[base] **TEST 1.6312 bpc, exactitud 69.1 %** (≈ 78 µs/carácter·hilo)

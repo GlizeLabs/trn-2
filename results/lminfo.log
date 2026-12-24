@@ -1,0 +1,25 @@
+información dejando uno fuera: 0.9s
+  experto 0 nivel 1: 65 contextos, 0 con información < 0, 1 = 0, total 860763 bits
+  experto 0 nivel 2: 1371 contextos, 45 con información < 0, 74 = 0, total 805928 bits
+  experto 0 nivel 3: 11043 contextos, 1388 con información < 0, 1717 = 0, total 670498 bits
+  experto 0 nivel 4: 47383 contextos, 9137 con información < 0, 14465 = 0, total 440519 bits
+  experto 0 nivel 5: 129517 contextos, 26254 con información < 0, 57977 = 0, total 229050 bits
+  experto 0 nivel 6: 255779 contextos, 42787 con información < 0, 148534 = 0, total 116893 bits
+  experto 0 nivel 7: 397983 contextos, 51070 con información < 0, 273359 = 0, total 58377 bits
+  experto 0 nivel 8: 536417 contextos, 53221 con información < 0, 412137 = 0, total 50951 bits
+  experto 1 nivel 1: 42246 contextos, 2510 con información < 0, 20148 = 0, total 2697255 bits
+  experto 1 nivel 2: 416270 contextos, 32757 con información < 0, 324359 = 0, total 219361 bits
+  experto 1 nivel 3: 806663 contextos, 31606 con información < 0, 744108 = 0, total 18428 bits
+
+| θ (bits) | contextos | netras | memoria (MB) | val bpc | test bpc |
+|---|---|---|---|---|---|
+| sin olvido | 2650194 | 3528482 | 30.1 | 2.0861 | 2.1231 |
+| 0 | 2399419 | 2800096 | 26.7 | 2.0885 | 2.1360 |
+| 0.5 | 220486 | 576679 | 4.8 | 2.1014 | 2.1642 |
+| 1 | 164210 | 488138 | 4.1 | 2.1106 | 2.1755 |
+| 2 | 115142 | 396086 | 3.6 | 2.1270 | 2.1934 |
+| 4 | 76963 | 309347 | 3.1 | 2.1540 | 2.2224 |
+| 8 | 49913 | 234820 | 2.7 | 2.1960 | 2.2653 |
+| 16 | 32421 | 176480 | 2.5 | 2.2517 | 2.3178 |
+| 32 | 21666 | 132061 | 2.3 | 2.3261 | 2.3835 |
+| 64 | 14929 | 100189 | 2.2 | 2.4211 | 2.4536 |

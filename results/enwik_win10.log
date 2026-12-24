@@ -1,0 +1,10 @@
+enwik8: vocabulario 205; train = [0, 10000000), val = [90000000, 91000000), test = [95000000, 100000000)
+caracteres(12) + palabras + línea; olvido: niveles ≥ 5 (caracteres) y ≥ 2 (palabras), cuenta < 2; 3 hilos
+  Chars(12): 5348605 contextos, 72.0 MB, 116s
+  Words: 2126086 contextos, 26.1 MB, 10s
+  Line: 32092 contextos, 0.8 MB, 11s
+memoria de surcos: 98.9 MB; ajuste 137s
+[long=24,12+sse+a=0.005] val 1.8456 bpc (exactitud 64.9 %)
+[long=24,12+sse] val 1.8300 bpc (exactitud 65.4 %)
+[long=24,12+sse+w=16000] val 1.8266 bpc (exactitud 65.4 %)
+val de 3 variantes: 310s

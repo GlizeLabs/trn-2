@@ -1,0 +1,23 @@
+	Command being timed: "nice -n 10 target/release/examples/enwik --train-mb 90 --order 12 --threads 6 --variants base;long=24,12;long=24,12+sse;long=24,12+sse+depth;long=32,16,8+sse;long=24,12+sse+a=0.005"
+	User time (seconds): 14800.58
+	System time (seconds): 17.08
+	Percent of CPU this job got: 520%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 47:27.06
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1800064
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 121597
+	Minor (reclaiming a frame) page faults: 4232995
+	Voluntary context switches: 364
+	Involuntary context switches: 262488
+	Swaps: 0
+	File system inputs: 974624
+	File system outputs: 80
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
